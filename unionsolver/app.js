@@ -1,7 +1,7 @@
 const BOARD_WIDTH = 22;
 const BOARD_HEIGHT = 20;
 const BOARD_SLOT_COUNT = 5;
-const ASSET_VERSION = "20260420-live-preview-only";
+const ASSET_VERSION = "20260611-scoring-recommendation";
 const STORAGE_KEY = "yettttie-union-solver-v2";
 const THEME_STORAGE_KEY = "yettttie-union-solver-theme";
 const NEXON_API_KEY_STORAGE_KEY = "yettttie-nexon-api-key";
@@ -68,6 +68,8 @@ let solving = false;
 let regionClickEnabled = false;
 let liveSolveEnabled = false;
 let cornerPackageEnabled = false;
+let experimentalCornerScoringEnabled = false;
+let cornerScoringManuallyConfigured = false;
 let themeMode = "light";
 let solverMode = "exact_cover";
 let hoveredRegion = -1;
@@ -85,6 +87,7 @@ let latestIterationCount = 0;
 let cornerPackageAlertDismissed = false;
 let cornerPackageAlertReason = "";
 let magicianRecommendationDismissed = false;
+let cornerScoringRecommendationDismissed = false;
 
 const boardGrid = document.getElementById("board-grid");
 const boardSlotButtons = [...document.querySelectorAll("[data-board-slot]")];
@@ -93,7 +96,12 @@ const themeToggleInput = document.getElementById("theme-toggle-input");
 const themeToggleLabel = document.getElementById("theme-toggle-label");
 const regionClickInput = document.getElementById("region-click-input");
 const liveSolveInput = document.getElementById("live-solve-input");
+const experimentMenuElement = document.getElementById("experiment-menu");
+const experimentMenuButton = document.getElementById("experiment-menu-button");
+const experimentMenuPanel = document.getElementById("experiment-menu-panel");
+const experimentMenuSummaryElement = document.getElementById("experiment-menu-summary");
 const cornerPackageInput = document.getElementById("corner-package-input");
+const cornerScoringInput = document.getElementById("corner-scoring-input");
 const solverModeSelect = document.getElementById("solver-mode-select");
 const targetCountElement = document.getElementById("target-count");
 const pieceCountElement = document.getElementById("piece-count");
@@ -133,6 +141,7 @@ function init() {
   renderBoard();
   bindEvents();
   restoreState();
+  updateExperimentMenuSummary();
   updateStats();
   updateBoardSlotButtons();
 }
@@ -156,6 +165,9 @@ function bindEvents() {
   nexonDialog.addEventListener("cancel", closeNexonDialog);
   cornerPackageEnableButton.addEventListener("click", enableCornerPackageForNextSolve);
   cornerPackageDismissButton.addEventListener("click", dismissCornerPackageAlert);
+  experimentMenuButton.addEventListener("click", toggleExperimentMenu);
+  document.addEventListener("pointerdown", closeExperimentMenuOnOutsidePointer);
+  document.addEventListener("keydown", closeExperimentMenuOnEscape);
   themeToggleInput.addEventListener("change", () => {
     setThemeMode(themeToggleInput.checked ? "dark" : "light");
   });
@@ -180,10 +192,28 @@ function bindEvents() {
   cornerPackageInput.addEventListener("change", () => {
     cornerPackageEnabled = cornerPackageInput.checked;
     if (cornerPackageEnabled) {
+      experimentalCornerScoringEnabled = true;
+      cornerScoringManuallyConfigured = false;
+      cornerScoringRecommendationDismissed = true;
+    } else {
+      cornerScoringManuallyConfigured = false;
+    }
+    syncExperimentOptionAvailability();
+    if (cornerPackageEnabled) {
       hideCornerPackageAlert();
     } else {
+      cornerScoringRecommendationDismissed = false;
       updateMagicianRecommendation();
     }
+    updateExperimentMenuSummary();
+    persistState();
+  });
+
+  cornerScoringInput.addEventListener("change", () => {
+    cornerScoringManuallyConfigured = true;
+    experimentalCornerScoringEnabled = cornerPackageEnabled && cornerScoringInput.checked;
+    syncExperimentOptionAvailability();
+    updateExperimentMenuSummary();
     persistState();
   });
 
@@ -191,6 +221,50 @@ function bindEvents() {
     solverMode = solverModeSelect.value;
     persistState();
   });
+}
+
+function toggleExperimentMenu() {
+  setExperimentMenuOpen(experimentMenuPanel.hidden);
+}
+
+function setExperimentMenuOpen(open) {
+  experimentMenuPanel.hidden = !open;
+  experimentMenuButton.setAttribute("aria-expanded", String(open));
+}
+
+function closeExperimentMenuOnOutsidePointer(event) {
+  if (
+    experimentMenuPanel.hidden
+    || experimentMenuElement.contains(event.target)
+  ) {
+    return;
+  }
+
+  setExperimentMenuOpen(false);
+}
+
+function closeExperimentMenuOnEscape(event) {
+  if (event.key !== "Escape" || experimentMenuPanel.hidden) {
+    return;
+  }
+
+  setExperimentMenuOpen(false);
+  experimentMenuButton.focus();
+}
+
+function updateExperimentMenuSummary() {
+  syncExperimentOptionAvailability();
+  const enabledCount = Number(cornerPackageEnabled) + Number(experimentalCornerScoringEnabled);
+  experimentMenuSummaryElement.textContent = `${enabledCount}개 ON`;
+}
+
+function syncExperimentOptionAvailability() {
+  if (!cornerPackageEnabled) {
+    experimentalCornerScoringEnabled = false;
+  }
+
+  cornerScoringInput.disabled = !cornerPackageEnabled;
+  cornerScoringInput.checked = experimentalCornerScoringEnabled;
 }
 
 function renderPieceInputs() {
@@ -1215,6 +1289,7 @@ function startSolve() {
     return;
   }
 
+  syncExperimentOptionAvailability();
   clearSolution({ clearSaved: false });
   createWorker();
   solving = true;
@@ -1248,6 +1323,7 @@ function startSolve() {
     solverMode,
     requireCenterControl: true,
     useCornerPackages: cornerPackageEnabled,
+    useExperimentalCornerScoring: experimentalCornerScoringEnabled,
   });
 }
 
@@ -1317,24 +1393,26 @@ function handleWorkerMessage(event) {
   stopButton.disabled = true;
   updateBoardSlotButtons();
 
+  let boardCaption = "";
   if (data.status === "ok") {
     applySolution(data.placements, { save: true });
     setStatus("완료");
-    setBoardCaption(data.message || "배치를 찾았습니다.");
+    boardCaption = data.message || "배치를 찾았습니다.";
   } else if (data.status === "timeout") {
     renderStoredSolution();
     setStatus("타임아웃");
-    setBoardCaption("시간 안에 찾지 못했습니다.");
+    boardCaption = "시간 안에 찾지 못했습니다.";
   } else if (data.status === "cancelled") {
     renderStoredSolution();
     setStatus("중지됨");
-    setBoardCaption("탐색이 중지되었습니다.");
+    boardCaption = "탐색이 중지되었습니다.";
   } else {
     renderStoredSolution();
     setStatus(data.message || "해 없음");
-    setBoardCaption(data.message || "현재 설정으로는 배치를 찾지 못했습니다.");
+    boardCaption = data.message || "현재 설정으로는 배치를 찾지 못했습니다.";
   }
 
+  setBoardCaption(boardCaption);
   elapsedTimeElement.textContent = formatMs(data.elapsedMs || 0);
   iterationCountElement.textContent = formatNumber(data.iterations || 0);
 }
@@ -1343,17 +1421,31 @@ function scheduleCornerPackageHint() {
   clearCornerPackageHintTimer();
   hideCornerPackageAlert();
   cornerPackageAlertDismissed = false;
-  if (cornerPackageEnabled) {
+  cornerScoringRecommendationDismissed = false;
+  if (!getSlowSearchExperimentRecommendationReason()) {
     return;
   }
 
   cornerPackageHintTimer = window.setTimeout(() => {
     cornerPackageHintTimer = null;
-    if (!solving || cornerPackageEnabled || cornerPackageAlertDismissed) {
+    const reason = getSlowSearchExperimentRecommendationReason();
+    if (!solving || !reason) {
       return;
     }
-    showCornerPackageAlert();
+    showCornerPackageAlert(reason);
   }, 20000);
+}
+
+function getSlowSearchExperimentRecommendationReason() {
+  if (!cornerPackageEnabled) {
+    return cornerPackageAlertDismissed ? "" : "slow-search";
+  }
+
+  if (!experimentalCornerScoringEnabled) {
+    return cornerScoringRecommendationDismissed ? "" : "corner-scoring";
+  }
+
+  return "";
 }
 
 function clearCornerPackageHintTimer() {
@@ -1380,6 +1472,8 @@ function hideCornerPackageAlert() {
 function dismissCornerPackageAlert() {
   if (cornerPackageAlertReason === "magician-count") {
     magicianRecommendationDismissed = true;
+  } else if (cornerPackageAlertReason === "corner-scoring") {
+    cornerScoringRecommendationDismissed = true;
   } else {
     cornerPackageAlertDismissed = true;
   }
@@ -1389,8 +1483,12 @@ function dismissCornerPackageAlert() {
 function enableCornerPackageForNextSolve() {
   cornerPackageEnabled = true;
   cornerPackageInput.checked = true;
+  experimentalCornerScoringEnabled = true;
+  cornerScoringManuallyConfigured = true;
   cornerPackageAlertDismissed = true;
   magicianRecommendationDismissed = true;
+  cornerScoringRecommendationDismissed = true;
+  updateExperimentMenuSummary();
   hideCornerPackageAlert();
   persistState();
 }
@@ -1407,6 +1505,17 @@ function setCornerPackageAlertContent(reason, magicianCount = 0) {
       `250 법사 유니온이 ${magicianCount}캐릭입니다.<br>` +
       "법사 우선 배치 옵션을 활성화해 보세요."
     );
+    cornerPackageEnableButton.textContent = "다음 탐색부터 켜기";
+    return;
+  }
+
+  if (reason === "corner-scoring") {
+    cornerPackageAlertTitleElement.textContent = "모서리 배치 보정 추천";
+    cornerPackageAlertMessageElement.innerHTML = (
+      "법사 우선 배치로도 탐색이 길어지고 있습니다.<br>" +
+      "모서리 배치 보정을 함께 켜보세요."
+    );
+    cornerPackageEnableButton.textContent = "보정 켜기";
     return;
   }
 
@@ -1415,6 +1524,7 @@ function setCornerPackageAlertContent(reason, magicianCount = 0) {
     "이 배치는 탐색 시간이 길어질 수 있습니다.<br>" +
     "법사 우선 배치 옵션을 활성화해 보세요."
   );
+  cornerPackageEnableButton.textContent = "다음 탐색부터 켜기";
 }
 
 function applySolution(placements, options = {}) {
@@ -1598,6 +1708,8 @@ function persistState() {
       regionClickEnabled,
       liveSolveEnabled,
       cornerPackageEnabled,
+      experimentalCornerScoringEnabled,
+      cornerScoringManuallyConfigured,
       solverMode,
     }),
   );
@@ -1610,10 +1722,14 @@ function restoreState() {
       regionClickInput.checked = false;
       liveSolveInput.checked = true;
       cornerPackageInput.checked = false;
+      cornerScoringInput.checked = false;
       liveSolveEnabled = true;
       cornerPackageEnabled = false;
+      experimentalCornerScoringEnabled = false;
+      cornerScoringManuallyConfigured = false;
       solverMode = "exact_cover";
       solverModeSelect.value = solverMode;
+      updateExperimentMenuSummary();
       return;
     }
 
@@ -1658,6 +1774,11 @@ function restoreState() {
     regionClickEnabled = Boolean(parsed.regionClickEnabled);
     liveSolveEnabled = parsed.liveSolveEnabled !== false;
     cornerPackageEnabled = Boolean(parsed.cornerPackageEnabled);
+    cornerScoringManuallyConfigured = Boolean(parsed.cornerScoringManuallyConfigured);
+    experimentalCornerScoringEnabled = cornerPackageEnabled
+      && (cornerScoringManuallyConfigured
+        ? Boolean(parsed.experimentalCornerScoringEnabled)
+        : true);
     solverMode = normalizeSolverMode(parsed.solverMode);
     activeBoardIndex = normalizeBoardSlotIndex(parsed.activeBoardIndex);
     boardState = boardStates[activeBoardIndex];
@@ -1665,6 +1786,7 @@ function restoreState() {
     regionClickInput.checked = regionClickEnabled;
     liveSolveInput.checked = liveSolveEnabled;
     cornerPackageInput.checked = cornerPackageEnabled;
+    cornerScoringInput.checked = experimentalCornerScoringEnabled;
     solverModeSelect.value = solverMode;
 
     renderPieceCounts();
@@ -1672,12 +1794,16 @@ function restoreState() {
     paintBoard();
     updateBoardSlotButtons();
     updateMagicianRecommendation();
+    updateExperimentMenuSummary();
   } catch (_error) {
     regionClickInput.checked = false;
     liveSolveInput.checked = true;
     cornerPackageInput.checked = false;
+    cornerScoringInput.checked = false;
     liveSolveEnabled = true;
     cornerPackageEnabled = false;
+    experimentalCornerScoringEnabled = false;
+    cornerScoringManuallyConfigured = false;
     solverMode = "exact_cover";
     solverModeSelect.value = solverMode;
     activeBoardIndex = 0;
@@ -1686,6 +1812,7 @@ function restoreState() {
     renderPieceCounts();
     boardSolutionPlacements.fill(null);
     updateBoardSlotButtons();
+    updateExperimentMenuSummary();
   }
 }
 
