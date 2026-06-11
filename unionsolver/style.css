@@ -449,37 +449,56 @@ select {
   color: var(--muted);
 }
 
-.experiment-toggle {
+.experiment-menu {
   position: relative;
+  flex: 0 0 auto;
 }
 
-.experiment-popover {
+.experiment-menu-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding-inline: 12px;
+}
+
+.experiment-menu-button::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  opacity: 0.7;
+}
+
+.experiment-menu-button small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.experiment-menu-panel {
   position: absolute;
   left: 0;
-  top: calc(100% + 10px);
+  top: calc(100% + 8px);
   z-index: 20;
-  width: max-content;
-  max-width: min(320px, calc(100vw - 32px));
-  padding: 10px 12px;
+  display: grid;
+  gap: 12px;
+  width: min(340px, calc(100vw - 32px));
+  padding: 13px;
   border: 1px solid var(--line);
   border-radius: 8px;
   color: var(--text);
   background: var(--bg-panel);
   box-shadow: 0 14px 34px rgba(24, 24, 24, 0.18);
-  font-size: 0.86rem;
-  line-height: 1.45;
-  white-space: normal;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translateY(-4px);
-  transition:
-    opacity 140ms ease,
-    transform 140ms ease,
-    visibility 140ms ease;
 }
 
-.experiment-popover::before {
+.experiment-menu-panel[hidden] {
+  display: none;
+}
+
+.experiment-menu-panel::before {
   content: "";
   position: absolute;
   left: 16px;
@@ -492,11 +511,29 @@ select {
   transform: rotate(45deg);
 }
 
-.experiment-toggle:hover .experiment-popover,
-.experiment-toggle:focus-within .experiment-popover {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
+.experiment-menu-panel > strong {
+  font-size: 0.9rem;
+}
+
+.experiment-option {
+  align-items: flex-start;
+  white-space: normal;
+}
+
+.experiment-option > span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.experiment-option b {
+  font-size: 0.9rem;
+}
+
+.experiment-option small {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.35;
 }
 
 .primary-button {

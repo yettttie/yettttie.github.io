@@ -51,8 +51,8 @@
   <link rel="icon" href="../favicon.ico" type="image/x-icon">
   <link rel="canonical" href="https://yettttie.github.io/unionsolver/">
   <link rel="stylesheet" href="../fonts/fonts.css">
-  <link rel="stylesheet" href="./style.css?v=20260419-corner-packages-41">
-  <script defer src="./app.js?v=20260420-live-preview-only"></script>
+  <link rel="stylesheet" href="./style.css?v=20260611-experiment-menu">
+  <script defer src="./app.js?v=20260611-scoring-recommendation"></script>
   <title>메이플 유니온 테트리스 실험실</title>
 </head>
 <body>
@@ -99,14 +99,35 @@
                 <option value="heuristic_late_prune">후반 강화 탐색 (후반 가지치기)</option>
               </select>
             </label>
-            <label class="toggle-field experiment-toggle">
-              <input id="corner-package-input" type="checkbox" aria-describedby="corner-package-help">
-              <span>실험적 기능 : 법사 우선 배치</span>
-              <span id="corner-package-help" class="experiment-popover" role="tooltip">
-                250 법사 블럭이 4개 이상일 때 유용합니다.<br>
-                일반 배치에서 20초 이내 결과가 나오지 않으면 켜보세요.
-              </span>
-            </label>
+            <div id="experiment-menu" class="experiment-menu">
+              <button
+                id="experiment-menu-button"
+                class="ghost-button experiment-menu-button"
+                type="button"
+                aria-expanded="false"
+                aria-controls="experiment-menu-panel"
+              >
+                <span>실험적 기능</span>
+                <small id="experiment-menu-summary">0개 ON</small>
+              </button>
+              <div id="experiment-menu-panel" class="experiment-menu-panel" hidden>
+                <strong>실험적 기능</strong>
+                <label class="toggle-field experiment-option">
+                  <input id="corner-package-input" type="checkbox">
+                  <span>
+                    <b>법사 우선 배치</b>
+                    <small>250 법사가 많을 때 모서리/중앙 후보를 먼저 고정합니다.</small>
+                  </span>
+                </label>
+                <label class="toggle-field experiment-option">
+                  <input id="corner-scoring-input" type="checkbox">
+                  <span>
+                    <b>모서리 배치 보정</b>
+                    <small>법사 우선 배치가 켜진 경우, 모서리 후보의 내부 점수 계산 로직을 실험적으로 변경합니다.</small>
+                  </span>
+                </label>
+              </div>
+            </div>
           </div>
           <div class="action-row">
             <button id="solve-button" class="primary-button" type="button">자동 배치 시작</button>
