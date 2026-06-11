@@ -26,7 +26,7 @@ const PIECE_SHAPES = {
   lv250_xenon: [[1, 1, 0], [0, 2, 0], [0, 1, 1]],
 };
 
-const ASSET_VERSION = "20260612-optimal-cell-layout-v34";
+const ASSET_VERSION = "20260612-optimal-cell-layout-v44";
 const OPTIMAL_CELL_LAYOUT_FLEXIBLE_REGION_START = 0;
 const OPTIMAL_CELL_LAYOUT_MAX_VARIANTS = 10;
 const OPTIMAL_CELL_LAYOUT_ATTEMPT_BUDGETS_MS = [90_000, 15_000, 10_000, 5_000, 5_000, 5_000];
@@ -109,9 +109,8 @@ async function solveRequest(data) {
   }
 
   try {
-    const result = data.useOptimalCellLayout
-      ? await solveWithOptimizedCellLayout(wasmExports, data, startTime)
-      : await solveWithWasm(wasmExports, data, startTime);
+    const prepared = prepareWasmOptimizedCellLayout(wasmExports, data, startTime);
+    const result = await solveWithWasm(wasmExports, prepared.data, startTime);
 
     if (!result) {
       finish({
@@ -133,6 +132,7 @@ async function solveRequest(data) {
         startTime,
         iterations: result.iterations,
         engineLabel: "WASM",
+        optimizedTarget: result.optimizedTarget || prepared.optimizedTarget,
       });
       return;
     }
@@ -141,6 +141,7 @@ async function solveRequest(data) {
       ...result,
       message: result.message || (result.status === "ok" ? "배치를 찾았습니다." : undefined),
       engineLabel: "WASM",
+      optimizedTarget: result.optimizedTarget || prepared.optimizedTarget,
     });
   } catch (_error) {
     wasmExportsPromise = null;
@@ -155,6 +156,48 @@ async function solveRequest(data) {
   }
 }
 
+function prepareWasmOptimizedCellLayout(wasmExports, data, startTime) {
+  if (
+    !data.useOptimalCellLayout
+    || typeof wasmExports.optimize_cell_layout !== "function"
+  ) {
+    return { data, optimizedTarget: undefined };
+  }
+
+  const encoded = encodeWasmRequest(data);
+  const inputPtr = wasmExports.alloc(encoded.length);
+  new Uint8Array(wasmExports.memory.buffer, inputPtr, encoded.length).set(encoded);
+
+  const outputPtr = wasmExports.optimize_cell_layout(inputPtr, encoded.length);
+  const result = readWasmResult(wasmExports, outputPtr, startTime);
+  wasmExports.free_buffer(inputPtr, encoded.length);
+
+  const optimizedTarget = Array.isArray(result?.optimizedTarget)
+    ? result.optimizedTarget
+    : undefined;
+  if (!optimizedTarget || getTargetSignature(optimizedTarget) === getTargetSignature(data.target)) {
+    return { data, optimizedTarget: undefined };
+  }
+
+  postProgress({
+    statusMessage: "최적 셀배치를 적용했습니다.",
+    startTime,
+    iterations: 0,
+    placements: [],
+    optimizedTarget,
+  });
+
+  return {
+    data: {
+      ...data,
+      target: optimizedTarget,
+      useOptimalCellLayout: false,
+      optimizedCellLayoutApplied: true,
+    },
+    optimizedTarget,
+  };
+}
+
 function solveWithWasm(wasmExports, data, startTime, iterationOffset = 0) {
   return data.liveSolve
     && typeof wasmExports.start_full_live_solve === "function"
@@ -165,7 +208,9 @@ function solveWithWasm(wasmExports, data, startTime, iterationOffset = 0) {
 
 function solveWithWasmFull(wasmExports, data, startTime, iterationOffset = 0) {
   postProgress({
-    statusMessage: "탐색합니다.",
+    statusMessage: data.useOptimalCellLayout || data.optimizedCellLayoutApplied
+      ? "최적 셀배치로 탐색합니다."
+      : "탐색합니다.",
     startTime,
     iterations: iterationOffset,
   });
@@ -185,7 +230,9 @@ async function solveWithWasmFullLive(wasmExports, data, startTime, iterationOffs
   const batchSize = getFullLiveBatchSize(data.solverMode);
 
   postProgress({
-    statusMessage: data.useCornerPackages ? "모서리 후보를 준비합니다." : "실시간으로 탐색하고 있습니다.",
+    statusMessage: data.useOptimalCellLayout || data.optimizedCellLayoutApplied
+      ? "최적 셀배치로 탐색합니다."
+      : data.useCornerPackages ? "모서리 후보를 준비합니다." : "실시간으로 탐색하고 있습니다.",
     startTime,
     iterations: iterationOffset,
     placements: [],
@@ -205,6 +252,7 @@ async function solveWithWasmFullLive(wasmExports, data, startTime, iterationOffs
       startTime,
       iterations: result.iterations + iterationOffset,
       placements: result.placements,
+      optimizedTarget: result.optimizedTarget,
     });
 
     if (cancelled) {
@@ -228,109 +276,6 @@ async function solveWithWasmFullLive(wasmExports, data, startTime, iterationOffs
   return withIterationOffset(result, iterationOffset);
 }
 
-async function solveWithOptimizedCellLayout(wasmExports, data, startTime) {
-  const variants = createOptimalCellLayoutVariants(data);
-  if (variants.length <= 1 && variants[0]?.isOriginal) {
-    return solveWithWasm(wasmExports, data, startTime);
-  }
-
-  const optimizedVariantCount = variants.filter((variant) => !variant.isOriginal).length;
-  const forceSingleAttempt = variants.length === 1 && variants[0]?.forceSingleAttempt;
-  let optimizedAttemptIndex = 0;
-  let iterationOffset = 0;
-  let lastResult = null;
-  postProgress({
-    statusMessage: forceSingleAttempt
-      ? "최적 셀배치를 고정해 탐색합니다."
-      : `최적 셀배치 후보 ${variants.length}개를 준비했습니다.`,
-    startTime,
-    iterations: iterationOffset,
-    placements: [],
-  });
-
-  for (let index = 0; index < variants.length; index += 1) {
-    if (cancelled) {
-      return {
-        status: "cancelled",
-        message: "중지됨",
-        placements: lastResult?.placements || [],
-        startTime,
-        iterations: iterationOffset,
-      };
-    }
-
-    const remainingMs = Math.max(0, Math.floor(Number(data.timeoutMs || 0)) - (Date.now() - startTime));
-    if (remainingMs <= 0) {
-      break;
-    }
-
-    const variant = variants[index];
-    const variantAttemptIndex = optimizedAttemptIndex;
-    if (!variant.isOriginal) {
-      optimizedAttemptIndex += 1;
-    }
-    const attemptTimeoutMs = getOptimalCellLayoutAttemptBudgetMs(
-      variantAttemptIndex,
-      remainingMs,
-      variant.isOriginal,
-    );
-    postProgress({
-      statusMessage: variant.isOriginal
-        ? "원래 셀배치를 확인합니다."
-        : forceSingleAttempt
-          ? "최적 셀배치 고정 탐색 중"
-          : `최적 셀배치 후보 ${variantAttemptIndex + 1}/${optimizedVariantCount} 탐색 중`,
-      startTime,
-      iterations: iterationOffset,
-      placements: [],
-    });
-
-    const result = await solveWithWasm(
-      wasmExports,
-      {
-        ...data,
-        target: variant.target,
-        timeoutMs: attemptTimeoutMs,
-      },
-      startTime,
-      iterationOffset,
-    );
-    lastResult = result;
-    iterationOffset = Math.max(iterationOffset, Math.max(0, Math.floor(Number(result?.iterations || 0))));
-
-    if (result?.status === "ok") {
-      return {
-        ...result,
-        message: variant.isOriginal ? result.message : "최적 셀배치로 배치를 찾았습니다.",
-        optimizedTarget: variant.isOriginal ? undefined : variant.target,
-      };
-    }
-
-    if (result?.status === "cancelled") {
-      return result;
-    }
-  }
-
-  const elapsedMs = Date.now() - startTime;
-  if (elapsedMs >= Math.max(1, Math.floor(Number(data.timeoutMs || 0)))) {
-    return {
-      status: "timeout",
-      message: "타임아웃",
-      placements: lastResult?.placements || [],
-      startTime,
-      iterations: iterationOffset,
-    };
-  }
-
-  return lastResult || {
-    status: "unsolved",
-    message: "현재 설정으로는 배치를 찾지 못했습니다.",
-    placements: [],
-    startTime,
-    iterations: iterationOffset,
-  };
-}
-
 function withIterationOffset(result, iterationOffset) {
   if (!result || !iterationOffset) {
     return result;
@@ -340,17 +285,6 @@ function withIterationOffset(result, iterationOffset) {
     ...result,
     iterations: Math.max(0, Math.floor(Number(result.iterations || 0))) + iterationOffset,
   };
-}
-
-function getOptimalCellLayoutAttemptBudgetMs(index, remainingMs, isOriginal) {
-  if (isOriginal || index === 0) {
-    return Math.max(1, remainingMs);
-  }
-
-  const budget = OPTIMAL_CELL_LAYOUT_ATTEMPT_BUDGETS_MS[
-    Math.min(index, OPTIMAL_CELL_LAYOUT_ATTEMPT_BUDGETS_MS.length - 1)
-  ];
-  return Math.max(1, Math.min(remainingMs, budget));
 }
 
 function createOptimalCellLayoutVariants(data) {
@@ -2234,7 +2168,8 @@ function encodeWasmRequest(data) {
   ));
   const flags = (data.requireCenterControl ? 1 : 0)
     | (data.useCornerPackages ? 2 : 0)
-    | (data.useExperimentalCornerScoring ? 4 : 0);
+    | (data.useExperimentalCornerScoring ? 4 : 0)
+    | (data.useOptimalCellLayout ? 8 : 0);
   const ints = new Int32Array(6 + pieceCounts.length + target.length);
 
   ints[0] = getSolverModeCode(data.solverMode);
@@ -2302,12 +2237,23 @@ function decodeWasmResult(bytes, startTime) {
     placements.push({ pieceId, cells });
   }
 
+  let optimizedTarget;
+  if (cursor < ints.length) {
+    const optimizedTargetLength = Math.max(0, ints[cursor] || 0);
+    cursor += 1;
+    if (optimizedTargetLength > 0 && cursor + optimizedTargetLength <= ints.length) {
+      optimizedTarget = Array.from(ints.slice(cursor, cursor + optimizedTargetLength))
+        .map((cell) => Math.max(0, Math.floor(Number(cell || 0))));
+    }
+  }
+
   if (statusCode === 1) {
     return {
       status: "ok",
       placements,
       startTime,
       iterations,
+      optimizedTarget,
     };
   }
 
@@ -2318,6 +2264,7 @@ function decodeWasmResult(bytes, startTime) {
       placements,
       startTime,
       iterations,
+      optimizedTarget,
     };
   }
 
@@ -2327,6 +2274,7 @@ function decodeWasmResult(bytes, startTime) {
       placements,
       startTime,
       iterations,
+      optimizedTarget,
     };
   }
 
@@ -2337,6 +2285,7 @@ function decodeWasmResult(bytes, startTime) {
       placements: [],
       startTime,
       iterations,
+      optimizedTarget,
     };
   }
 
@@ -2346,16 +2295,18 @@ function decodeWasmResult(bytes, startTime) {
     placements,
     startTime,
     iterations,
+    optimizedTarget,
   };
 }
 
-function postProgress({ statusMessage, startTime, iterations, placements }) {
+function postProgress({ statusMessage, startTime, iterations, placements, optimizedTarget }) {
   self.postMessage({
     type: "progress",
     statusMessage,
     elapsedMs: Date.now() - startTime,
     iterations,
     placements,
+    optimizedTarget,
   });
 }
 

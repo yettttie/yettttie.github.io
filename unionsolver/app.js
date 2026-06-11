@@ -1,7 +1,7 @@
 const BOARD_WIDTH = 22;
 const BOARD_HEIGHT = 20;
 const BOARD_SLOT_COUNT = 5;
-const ASSET_VERSION = "20260612-optimal-cell-layout-v34";
+const ASSET_VERSION = "20260612-optimal-cell-layout-v44";
 const STORAGE_KEY = "yettttie-union-solver-v2";
 const THEME_STORAGE_KEY = "yettttie-union-solver-theme";
 const NEXON_API_KEY_STORAGE_KEY = "yettttie-nexon-api-key";
@@ -1311,7 +1311,7 @@ function startSolve() {
   iterationCountElement.textContent = "0";
   startSolveUiTimer();
   setBoardCaption(optimalCellLayoutEnabled
-    ? "최적 셀배치 후보를 탐색합니다."
+    ? "최적 셀배치를 WASM에서 탐색합니다."
     : cornerPackageEnabled
       ? "남은 영역을 탐색합니다."
     : liveSolveEnabled
@@ -1384,6 +1384,9 @@ function handleWorkerMessage(event) {
   const data = event.data;
 
   if (data.type === "progress") {
+    if (Array.isArray(data.optimizedTarget)) {
+      applyOptimizedTarget(data.optimizedTarget, { save: true });
+    }
     setStatus(data.statusMessage || "탐색 중");
     if (data.statusMessage) {
       setBoardCaption(data.statusMessage);
@@ -1407,10 +1410,11 @@ function handleWorkerMessage(event) {
   updateBoardSlotButtons();
 
   let boardCaption = "";
+  if (Array.isArray(data.optimizedTarget)) {
+    applyOptimizedTarget(data.optimizedTarget, { save: true });
+  }
+
   if (data.status === "ok") {
-    if (Array.isArray(data.optimizedTarget)) {
-      applyOptimizedTarget(data.optimizedTarget);
-    }
     applySolution(data.placements, { save: true });
     setStatus("완료");
     boardCaption = data.message || "배치를 찾았습니다.";
@@ -1579,7 +1583,7 @@ function applySolution(placements, options = {}) {
   }
 }
 
-function applyOptimizedTarget(target) {
+function applyOptimizedTarget(target, options = {}) {
   const targetSet = new Set(
     (Array.isArray(target) ? target : [])
       .map((value) => Math.floor(Number(value)))
@@ -1587,13 +1591,25 @@ function applyOptimizedTarget(target) {
   );
 
   if (targetSet.size !== boardState.filter(Boolean).length) {
-    return;
+    return false;
+  }
+
+  const alreadyApplied = boardState.every((value, index) => value === targetSet.has(index));
+  if (alreadyApplied) {
+    return false;
   }
 
   boardState.fill(false);
   targetSet.forEach((index) => {
     boardState[index] = true;
   });
+  boardSolutionPlacements[activeBoardIndex] = null;
+  solutionMap.clear();
+  paintBoard();
+  if (options.save) {
+    persistState();
+  }
+  return true;
 }
 
 function shouldRenderLiveProgressPlacements(placements) {
