@@ -26,8 +26,8 @@ const PIECE_SHAPES = {
   lv250_xenon: [[1, 1, 0], [0, 2, 0], [0, 1, 1]],
 };
 
-const ASSET_VERSION = "20260612-optimal-cell-layout-v44";
-const OPTIMAL_CELL_LAYOUT_FLEXIBLE_REGION_START = 0;
+const ASSET_VERSION = "20260612-optimal-cell-layout-v46";
+const OPTIMAL_CELL_LAYOUT_FLEXIBLE_REGION_START = 8;
 const OPTIMAL_CELL_LAYOUT_MAX_VARIANTS = 10;
 const OPTIMAL_CELL_LAYOUT_ATTEMPT_BUDGETS_MS = [90_000, 15_000, 10_000, 5_000, 5_000, 5_000];
 const OPTIMAL_CELL_LAYOUT_REPLACE_MARGIN_SCORE = 5_000;
@@ -53,7 +53,6 @@ const OPTIMAL_CELL_LAYOUT_CENTER_SCORE = 45_000;
 const OPTIMAL_CELL_LAYOUT_INTERNAL_REPAIR_MAX_SWAPS = 4;
 const OPTIMAL_CELL_LAYOUT_INTERNAL_REPAIR_CANDIDATES_PER_GROUP = 4;
 const OPTIMAL_CELL_LAYOUT_CORNER_REGION_PRIORITY_PAIRS = [
-  { preferred: 5, fallback: 4 },
   { preferred: 13, fallback: 12 },
 ];
 const OPTIMAL_CELL_LAYOUT_STRATEGIES = [
@@ -322,24 +321,6 @@ function createOptimalCellLayoutVariants(data) {
     return [{ target: originalTarget, isOriginal: true, score: 0 }];
   }
 
-  const forcedPreferredTarget = buildOptimalCellLayoutForcedPreferredTarget(
-    originalTarget,
-    groups,
-    data,
-  );
-  if (forcedPreferredTarget) {
-    return [{
-      target: forcedPreferredTarget,
-      isOriginal: false,
-      score: scoreTargetLayout(forcedPreferredTarget, data)
-        - getOptimalCellLayoutChangePenalty(forcedPreferredTarget, originalTarget, data)
-        + OPTIMAL_CELL_LAYOUT_CORNER_REGION_REBALANCE_BONUS
-        + OPTIMAL_CELL_LAYOUT_OUTER_CORNER_REGION_REBALANCE_BONUS
-        + OPTIMAL_CELL_LAYOUT_COMBINED_PREFERRED_BONUS,
-      forceSingleAttempt: true,
-    }];
-  }
-
   const variantsBySignature = new Map();
   addOptimalCellLayoutEdgeRepairVariants(
     variantsBySignature,
@@ -440,6 +421,9 @@ function addOptimalCellLayoutVariant(
     return;
   }
   if (hasImpossibleOptimalCellLayoutComponents(normalized, data)) {
+    return;
+  }
+  if (hasOptimalCellLayoutFixedRegionChange(normalized, originalTarget, data)) {
     return;
   }
   if (hasRemovedOptimalCellLayoutRequiredCenterCell(normalized, originalTarget, data)) {
@@ -543,7 +527,11 @@ function addOptimalCellLayoutLineRepairVariants(
   }
 
   const groups = buildOptimalCellLayoutRegionGroups(width, height);
-  groups.forEach((group) => {
+  groups.forEach((group, groupIndex) => {
+    if (groupIndex < OPTIMAL_CELL_LAYOUT_FLEXIBLE_REGION_START) {
+      return;
+    }
+
     const rows = new Map();
     const cols = new Map();
     group.forEach((cell) => {
@@ -979,7 +967,7 @@ function addOptimalCellLayoutInternalAttachmentVariants(
   const priorityCenterCells = new Set(getOptimalCellLayoutCenterCells(width, height));
   const swaps = [];
   groups.forEach((group, groupIndex) => {
-    if (groupIndex < OPTIMAL_CELL_LAYOUT_FLEXIBLE_REGION_START + 8) {
+    if (groupIndex < OPTIMAL_CELL_LAYOUT_FLEXIBLE_REGION_START) {
       return;
     }
 
@@ -1436,6 +1424,25 @@ function hasOptimalCellLayoutBorderSideCountChange(target, originalTarget, data)
   const targetCounts = getOptimalCellLayoutBorderSideCounts(target, width, height);
   const originalCounts = getOptimalCellLayoutBorderSideCounts(originalTarget, width, height);
   return targetCounts.some((count, index) => count !== originalCounts[index]);
+}
+
+function hasOptimalCellLayoutFixedRegionChange(target, originalTarget, data) {
+  const width = Math.max(0, Math.floor(Number(data.width || 0)));
+  const height = Math.max(0, Math.floor(Number(data.height || 0)));
+  if (!width || !height) {
+    return false;
+  }
+
+  const groups = buildOptimalCellLayoutRegionGroups(width, height);
+  if (!groups.length) {
+    return false;
+  }
+
+  const targetSet = new Set(target);
+  const originalSet = new Set(originalTarget);
+  return groups
+    .slice(0, OPTIMAL_CELL_LAYOUT_FLEXIBLE_REGION_START)
+    .some((group) => group.some((cell) => targetSet.has(cell) !== originalSet.has(cell)));
 }
 
 function hasRemovedOptimalCellLayoutRequiredCenterCell(target, originalTarget, data) {
