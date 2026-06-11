@@ -1,7 +1,7 @@
 const BOARD_WIDTH = 22;
 const BOARD_HEIGHT = 20;
 const BOARD_SLOT_COUNT = 5;
-const ASSET_VERSION = "20260611-scoring-recommendation";
+const ASSET_VERSION = "20260612-optimal-cell-layout-v34";
 const STORAGE_KEY = "yettttie-union-solver-v2";
 const THEME_STORAGE_KEY = "yettttie-union-solver-theme";
 const NEXON_API_KEY_STORAGE_KEY = "yettttie-nexon-api-key";
@@ -70,6 +70,7 @@ let liveSolveEnabled = false;
 let cornerPackageEnabled = false;
 let experimentalCornerScoringEnabled = false;
 let cornerScoringManuallyConfigured = false;
+let optimalCellLayoutEnabled = false;
 let themeMode = "light";
 let solverMode = "exact_cover";
 let hoveredRegion = -1;
@@ -102,6 +103,7 @@ const experimentMenuPanel = document.getElementById("experiment-menu-panel");
 const experimentMenuSummaryElement = document.getElementById("experiment-menu-summary");
 const cornerPackageInput = document.getElementById("corner-package-input");
 const cornerScoringInput = document.getElementById("corner-scoring-input");
+const cellLayoutInput = document.getElementById("cell-layout-input");
 const solverModeSelect = document.getElementById("solver-mode-select");
 const targetCountElement = document.getElementById("target-count");
 const pieceCountElement = document.getElementById("piece-count");
@@ -217,6 +219,12 @@ function bindEvents() {
     persistState();
   });
 
+  cellLayoutInput.addEventListener("change", () => {
+    optimalCellLayoutEnabled = cellLayoutInput.checked;
+    updateExperimentMenuSummary();
+    persistState();
+  });
+
   solverModeSelect.addEventListener("change", () => {
     solverMode = solverModeSelect.value;
     persistState();
@@ -254,7 +262,9 @@ function closeExperimentMenuOnEscape(event) {
 
 function updateExperimentMenuSummary() {
   syncExperimentOptionAvailability();
-  const enabledCount = Number(cornerPackageEnabled) + Number(experimentalCornerScoringEnabled);
+  const enabledCount = Number(cornerPackageEnabled)
+    + Number(experimentalCornerScoringEnabled)
+    + Number(optimalCellLayoutEnabled);
   experimentMenuSummaryElement.textContent = `${enabledCount}개 ON`;
 }
 
@@ -1300,8 +1310,10 @@ function startSolve() {
   elapsedTimeElement.textContent = "0.00s";
   iterationCountElement.textContent = "0";
   startSolveUiTimer();
-  setBoardCaption(cornerPackageEnabled
-    ? "남은 영역을 탐색합니다."
+  setBoardCaption(optimalCellLayoutEnabled
+    ? "최적 셀배치 후보를 탐색합니다."
+    : cornerPackageEnabled
+      ? "남은 영역을 탐색합니다."
     : liveSolveEnabled
       ? "실시간으로 탐색하고 있습니다."
       : solverMode === "exact_cover"
@@ -1324,6 +1336,7 @@ function startSolve() {
     requireCenterControl: true,
     useCornerPackages: cornerPackageEnabled,
     useExperimentalCornerScoring: experimentalCornerScoringEnabled,
+    useOptimalCellLayout: optimalCellLayoutEnabled,
   });
 }
 
@@ -1379,7 +1392,7 @@ function handleWorkerMessage(event) {
     elapsedTimeElement.textContent = formatMs(data.elapsedMs);
     iterationCountElement.textContent = formatNumber(latestIterationCount);
 
-    if (liveSolveEnabled && Array.isArray(data.placements)) {
+    if (liveSolveEnabled && shouldRenderLiveProgressPlacements(data.placements)) {
       applySolution(data.placements, { save: false });
     }
     return;
@@ -1395,6 +1408,9 @@ function handleWorkerMessage(event) {
 
   let boardCaption = "";
   if (data.status === "ok") {
+    if (Array.isArray(data.optimizedTarget)) {
+      applyOptimizedTarget(data.optimizedTarget);
+    }
     applySolution(data.placements, { save: true });
     setStatus("완료");
     boardCaption = data.message || "배치를 찾았습니다.";
@@ -1563,6 +1579,48 @@ function applySolution(placements, options = {}) {
   }
 }
 
+function applyOptimizedTarget(target) {
+  const targetSet = new Set(
+    (Array.isArray(target) ? target : [])
+      .map((value) => Math.floor(Number(value)))
+      .filter((value) => value >= 0 && value < BOARD_WIDTH * BOARD_HEIGHT),
+  );
+
+  if (targetSet.size !== boardState.filter(Boolean).length) {
+    return;
+  }
+
+  boardState.fill(false);
+  targetSet.forEach((index) => {
+    boardState[index] = true;
+  });
+}
+
+function shouldRenderLiveProgressPlacements(placements) {
+  const normalizedPlacements = normalizeSolutionPlacements(placements);
+  if (!normalizedPlacements.length) {
+    return false;
+  }
+
+  const covered = new Set();
+
+  for (const placement of normalizedPlacements) {
+    const piece = PIECES.find((item) => item.id === placement.pieceId);
+    if (!piece || placement.cells.length !== piece.cells.length) {
+      return false;
+    }
+
+    for (const cell of placement.cells) {
+      if (covered.has(cell)) {
+        return false;
+      }
+      covered.add(cell);
+    }
+  }
+
+  return covered.size > 0;
+}
+
 function renderStoredSolution() {
   applySolution(boardSolutionPlacements[activeBoardIndex], { save: false });
 }
@@ -1710,6 +1768,7 @@ function persistState() {
       cornerPackageEnabled,
       experimentalCornerScoringEnabled,
       cornerScoringManuallyConfigured,
+      optimalCellLayoutEnabled,
       solverMode,
     }),
   );
@@ -1723,10 +1782,12 @@ function restoreState() {
       liveSolveInput.checked = true;
       cornerPackageInput.checked = false;
       cornerScoringInput.checked = false;
+      cellLayoutInput.checked = false;
       liveSolveEnabled = true;
       cornerPackageEnabled = false;
       experimentalCornerScoringEnabled = false;
       cornerScoringManuallyConfigured = false;
+      optimalCellLayoutEnabled = false;
       solverMode = "exact_cover";
       solverModeSelect.value = solverMode;
       updateExperimentMenuSummary();
@@ -1779,6 +1840,7 @@ function restoreState() {
       && (cornerScoringManuallyConfigured
         ? Boolean(parsed.experimentalCornerScoringEnabled)
         : true);
+    optimalCellLayoutEnabled = Boolean(parsed.optimalCellLayoutEnabled);
     solverMode = normalizeSolverMode(parsed.solverMode);
     activeBoardIndex = normalizeBoardSlotIndex(parsed.activeBoardIndex);
     boardState = boardStates[activeBoardIndex];
@@ -1787,6 +1849,7 @@ function restoreState() {
     liveSolveInput.checked = liveSolveEnabled;
     cornerPackageInput.checked = cornerPackageEnabled;
     cornerScoringInput.checked = experimentalCornerScoringEnabled;
+    cellLayoutInput.checked = optimalCellLayoutEnabled;
     solverModeSelect.value = solverMode;
 
     renderPieceCounts();
@@ -1800,10 +1863,12 @@ function restoreState() {
     liveSolveInput.checked = true;
     cornerPackageInput.checked = false;
     cornerScoringInput.checked = false;
+    cellLayoutInput.checked = false;
     liveSolveEnabled = true;
     cornerPackageEnabled = false;
     experimentalCornerScoringEnabled = false;
     cornerScoringManuallyConfigured = false;
+    optimalCellLayoutEnabled = false;
     solverMode = "exact_cover";
     solverModeSelect.value = solverMode;
     activeBoardIndex = 0;
