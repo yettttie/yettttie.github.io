@@ -1,0 +1,3555 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="maple-check-mode" content="standalone">
+    <meta name="description" content="내 메이플스토리 캐릭터의 일일, 주간, 월간 콘텐츠를 한눈에 확인하는 개인용 체크보드">
+    <title>메할일</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+    <style>
+/* Hallmark · genre: playful · macrostructure: Workbench · theme: studied-DNA (source: maplescouter.com + lostark-helper.com/checklist) · enrichment: real character sprites · nav: N1b · footer: Ft5 · contrast: pass (40–41) · slop: pass (42–45) · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · responsive: pass (49) · icons: pass (30) · mobile: pass (34, 49, 50–57) */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 */
+:root {
+  color-scheme: light;
+
+  --font-display: "Plus Jakarta Sans", "Pretendard Variable", "Noto Sans KR", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Pretendard Variable", "Noto Sans KR", sans-serif;
+  --font-label: "JetBrains Mono", "D2Coding", monospace;
+
+  --color-ground: oklch(97.6% 0.018 91);
+  --color-surface: oklch(99.2% 0.008 91);
+  --color-surface-soft: oklch(98.5% 0.025 95);
+  --color-surface-muted: oklch(95.8% 0.021 92);
+  --color-ink: oklch(27% 0.038 252);
+  --color-ink-soft: oklch(49% 0.035 252);
+  --color-ink-faint: oklch(67% 0.024 252);
+  --color-line: oklch(89% 0.027 92);
+  --color-line-strong: oklch(80% 0.038 91);
+  --color-primary: oklch(86% 0.176 120);
+  --color-primary-strong: oklch(63% 0.16 124);
+  --color-primary-deep: oklch(35% 0.105 126);
+  --color-primary-ink: oklch(27% 0.052 126);
+  --color-secondary: oklch(89% 0.092 203);
+  --color-secondary-strong: oklch(64% 0.115 211);
+  --color-secondary-ink: oklch(27% 0.045 211);
+  --color-coral: oklch(73% 0.17 35);
+  --color-coral-soft: oklch(95% 0.04 35);
+  --color-success: oklch(89% 0.1 159);
+  --color-success-strong: oklch(54% 0.13 159);
+  --color-success-ink: oklch(28% 0.07 159);
+  --color-lavender: oklch(91% 0.055 303);
+  --color-warning: oklch(89% 0.11 86);
+  --color-error: oklch(62% 0.18 28);
+  --color-error-soft: oklch(95% 0.045 28);
+  --color-focus: oklch(61% 0.13 218);
+  --color-overlay: oklch(23% 0.03 252 / 0.68);
+  --color-transparent: transparent;
+
+  --shadow-xs: 0 1px 2px oklch(35% 0.03 252 / 0.08);
+  --shadow-sm: 0 5px 0 oklch(79% 0.045 91), 0 10px 24px oklch(35% 0.03 252 / 0.08);
+  --shadow-button: 0 4px 0 oklch(64% 0.14 124), 0 7px 14px oklch(35% 0.03 252 / 0.12);
+  --shadow-button-pressed: 0 1px 0 oklch(64% 0.14 124), 0 3px 7px oklch(35% 0.03 252 / 0.08);
+  --shadow-float: 0 18px 48px oklch(35% 0.03 252 / 0.16);
+
+  --radius-xs: 0.45rem;
+  --radius-sm: 0.7rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.35rem;
+  --radius-pill: 999px;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+
+  --header-height: 4.5rem;
+  --character-column: 19rem;
+  --task-column: 6.75rem;
+  --content-width: 92rem;
+}
+
+/* Hallmark · genre: playful · macrostructure: Workbench · theme: studied-DNA (source: maplescouter.com + lostark-helper.com/checklist) · enrichment: real character sprites · nav: N1b · footer: Ft5 · contrast: pass (40–41) · slop: pass (42–45) · honest: pass (46) · chrome: pass (47) · tokens: pass (48) · responsive: pass (49) · icons: pass (30) · mobile: pass (34, 49, 50–57) */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 20rem;
+  min-height: 100%;
+  overflow-x: clip;
+}
+
+html {
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: var(--color-transparent);
+}
+
+button {
+  color: inherit;
+}
+
+svg {
+  display: block;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 800;
+  text-decoration: none;
+  transform: translateY(-160%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.topbar {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  min-height: var(--header-height);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.topbar__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  width: min(100% - 2rem, var(--content-width));
+  min-height: var(--header-height);
+  margin-inline: auto;
+  gap: var(--space-5);
+}
+
+.tabs {
+  display: inline-flex;
+  grid-column: 2;
+  justify-self: center;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.9rem;
+  padding: var(--space-1);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+}
+
+.tab,
+.chip,
+.icon-button,
+.quiet-button,
+.danger-button,
+.primary-button,
+.notice button,
+.task-toggle {
+  min-height: 2.75rem;
+  border: 1px solid var(--color-transparent);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.tab {
+  min-width: 6.5rem;
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-transparent);
+  color: var(--color-ink-soft);
+  font-size: 0.89rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--color-ink);
+}
+
+.tab:active {
+  transform: translateY(1px);
+}
+
+.tab.is-active {
+  border-color: var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-xs);
+}
+
+.tab:disabled,
+.chip:disabled,
+.icon-button:disabled,
+.quiet-button:disabled,
+.danger-button:disabled,
+.primary-button:disabled,
+.task-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+:is(.tab, .chip, .icon-button, .quiet-button, .danger-button, .primary-button, .notice button, .task-toggle).is-loading,
+:is(.tab, .chip, .icon-button, .quiet-button, .danger-button, .primary-button, .notice button, .task-toggle)[aria-busy="true"] {
+  cursor: progress;
+  border-color: var(--color-secondary-strong);
+  background: var(--color-secondary);
+}
+
+:is(.tab, .chip, .icon-button, .quiet-button, .danger-button, .primary-button, .notice button, .task-toggle).is-error {
+  border-color: var(--color-error);
+  background: var(--color-error-soft);
+  color: var(--color-error);
+}
+
+:is(.tab, .chip, .icon-button, .quiet-button, .danger-button, .primary-button, .notice button, .task-toggle).is-success {
+  border-color: var(--color-success-strong);
+  background: var(--color-success);
+  color: var(--color-success-ink);
+}
+
+.sync-area {
+  display: flex;
+  grid-column: 3;
+  align-items: center;
+  justify-self: end;
+  gap: var(--space-2);
+}
+
+.sync-status {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-ink-soft);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sync-status__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-warning);
+  box-shadow: 0 0 0 3px var(--color-surface-muted);
+}
+
+.sync-status.is-ready .sync-status__dot {
+  background: var(--color-success-strong);
+}
+
+.sync-status.is-error .sync-status__dot {
+  background: var(--color-error);
+}
+
+.icon-button {
+  display: grid;
+  width: 2.75rem;
+  padding: 0;
+  place-items: center;
+  border-color: var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-line-strong);
+}
+
+.icon-button:hover {
+  border-color: var(--color-secondary-strong);
+  background: var(--color-secondary);
+}
+
+.icon-button:active,
+.icon-button.is-loading {
+  box-shadow: 0 1px 0 var(--color-line-strong);
+  transform: translateY(2px);
+}
+
+.icon-button.is-loading svg {
+  animation: spin 0.9s linear infinite;
+}
+
+.icon-button svg,
+.search-field svg,
+.notice svg,
+.confirm-dialog svg,
+.api-key-dialog svg {
+  width: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+}
+
+.api-key-dialog {
+  width: min(calc(100% - 2rem), 30rem);
+  padding: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-float);
+}
+
+.api-key-dialog::backdrop {
+  background: var(--color-overlay);
+}
+
+.api-key-dialog form {
+  padding: var(--space-6);
+}
+
+.api-key-dialog__heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.api-key-dialog h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  letter-spacing: -0.035em;
+}
+
+.api-key-dialog__heading p {
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink-soft);
+  font-size: 0.8rem;
+}
+
+.api-key-dialog__close {
+  flex: 0 0 auto;
+}
+
+.api-key-portal-link {
+  display: flex;
+  min-height: 2.9rem;
+  margin-top: var(--space-4);
+  padding: 0 var(--space-3);
+  align-items: center;
+  gap: var(--space-2);
+  border: 1px solid var(--color-secondary-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-secondary);
+  box-shadow: 0 3px 0 var(--color-secondary-strong);
+  color: var(--color-secondary-ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.api-key-portal-link:hover {
+  background: var(--color-surface-soft);
+}
+
+.api-key-portal-link:active {
+  box-shadow: 0 1px 0 var(--color-secondary-strong);
+  transform: translateY(2px);
+}
+
+.api-key-field {
+  display: grid;
+  margin-top: var(--space-5);
+  gap: var(--space-2);
+  color: var(--color-ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.api-key-field__input {
+  display: flex;
+  min-width: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  overflow: hidden;
+}
+
+.api-key-field__input:focus-within {
+  border-color: var(--color-primary-deep);
+  box-shadow: 0 0 0 3px var(--color-primary);
+}
+
+.api-key-field input {
+  min-width: 0;
+  min-height: 3rem;
+  flex: 1 1 auto;
+  padding: 0 var(--space-3);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.api-key-field__input button {
+  min-width: 3.8rem;
+  border: 0;
+  border-left: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-primary-deep);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.api-key-dialog__status {
+  min-height: 1.25rem;
+  margin: var(--space-2) 0 0;
+  color: var(--color-error);
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.api-key-dialog__actions {
+  display: flex;
+  margin-top: var(--space-4);
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.api-key-dialog__actions .danger-button {
+  margin-right: auto;
+}
+
+.shell {
+  width: min(100% - 2rem, var(--content-width));
+  margin-inline: auto;
+  padding-block: var(--space-8) var(--space-10);
+}
+
+.workbench-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-bottom: var(--space-3);
+}
+
+.workbench-head h1 {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.reset-panel {
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 0.55rem 0.8rem;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.reset-panel span {
+  color: var(--color-ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.reset-panel strong {
+  margin: 0;
+  font-family: var(--font-label);
+  font-size: 0.96rem;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 var(--space-4);
+}
+
+.search-field {
+  position: relative;
+  flex: 0 1 20rem;
+}
+
+.search-field svg {
+  position: absolute;
+  top: 50%;
+  left: var(--space-4);
+  width: 1.05rem;
+  color: var(--color-ink-faint);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.search-field input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 var(--space-4) 0 2.6rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  outline: 2px solid var(--color-transparent);
+  outline-offset: 1px;
+}
+
+.search-field input::placeholder {
+  color: var(--color-ink-faint);
+}
+
+.search-field input:hover {
+  border-color: var(--color-secondary-strong);
+}
+
+.search-field input:focus-visible {
+  border-color: var(--color-focus);
+  outline-color: var(--color-focus);
+}
+
+.search-field input:disabled {
+  cursor: not-allowed;
+  background: var(--color-surface-muted);
+  opacity: 0.55;
+}
+
+.search-field input[aria-invalid="true"] {
+  border-color: var(--color-error);
+  background: var(--color-error-soft);
+}
+
+.search-field input[aria-busy="true"] {
+  cursor: progress;
+  border-color: var(--color-secondary-strong);
+  background: var(--color-secondary);
+}
+
+.search-field input[data-state="success"] {
+  border-color: var(--color-success-strong);
+  background: var(--color-success);
+}
+
+.filter-chips {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.chip {
+  padding: 0 var(--space-4);
+  border-color: var(--color-line-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-transparent);
+  color: var(--color-ink-soft);
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  border-color: var(--color-secondary-strong);
+  color: var(--color-ink);
+}
+
+.chip:active {
+  transform: translateY(1px);
+}
+
+.chip.is-active {
+  border-color: var(--color-secondary-strong);
+  background: var(--color-secondary);
+  color: var(--color-ink);
+}
+
+.quiet-button,
+.danger-button,
+.primary-button {
+  padding: 0 var(--space-4);
+  border-color: var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.quiet-button {
+  margin-left: auto;
+}
+
+.primary-button {
+  border-color: var(--color-primary-strong);
+  background: var(--color-primary);
+  box-shadow: 0 3px 0 var(--color-primary-strong);
+  color: var(--color-primary-ink);
+}
+
+.primary-button:hover {
+  background: var(--color-surface-soft);
+}
+
+.primary-button:active {
+  box-shadow: 0 1px 0 var(--color-primary-strong);
+  transform: translateY(2px);
+}
+
+.quiet-button:hover {
+  border-color: var(--color-primary-strong);
+  background: var(--color-surface-soft);
+}
+
+.quiet-button:active,
+.danger-button:active {
+  transform: translateY(1px);
+}
+
+.control-row > .quiet-button {
+  margin-left: 0;
+}
+
+.control-row > .character-picker-button {
+  margin-left: auto;
+}
+
+.character-picker-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.character-picker-button svg {
+  width: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.character-picker-button strong {
+  min-width: 3.2rem;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-secondary);
+  color: var(--color-secondary-ink);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  text-align: center;
+}
+
+.danger-button {
+  border-color: var(--color-error);
+  background: var(--color-error);
+  color: var(--color-surface);
+}
+
+.danger-button:hover {
+  background: var(--color-error-soft);
+  color: var(--color-error);
+}
+
+.notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-secondary-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.notice[hidden] {
+  display: none;
+}
+
+.notice svg {
+  flex: 0 0 auto;
+}
+
+.notice p {
+  flex: 1;
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.notice button {
+  min-width: 2.75rem;
+  padding: 0 var(--space-2);
+  border-color: var(--color-transparent);
+  background: var(--color-transparent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.notice button:hover {
+  color: var(--color-secondary-ink);
+}
+
+.notice button:active {
+  transform: translateY(1px);
+}
+
+.notice button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.board {
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+  overflow: clip;
+}
+
+.board__topline {
+  display: flex;
+  min-height: 4.75rem;
+  padding: var(--space-4) var(--space-5);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.board__topline h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: -0.035em;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-ink-soft);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.legend__swatch {
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: var(--space-1);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 0.28rem;
+  background: var(--color-surface);
+}
+
+.legend__swatch.is-done {
+  border-color: var(--color-success-strong);
+  background: var(--color-success);
+}
+
+.legend__swatch.is-na {
+  background: var(--color-surface-muted);
+}
+
+.loading-state,
+.empty-state {
+  display: grid;
+  min-height: 24rem;
+  padding: var(--space-8);
+  place-items: center;
+  align-content: center;
+  text-align: center;
+}
+
+.loading-state[hidden],
+.empty-state[hidden] {
+  display: none;
+}
+
+.loading-state__leaf {
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-bottom: var(--space-4);
+  border: 4px solid var(--color-line);
+  border-top-color: var(--color-primary-strong);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.loading-state strong,
+.empty-state h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.loading-state p,
+.empty-state p {
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink-soft);
+  font-size: 0.82rem;
+}
+
+.empty-state svg {
+  width: 4rem;
+  margin-bottom: var(--space-4);
+  fill: var(--color-lavender);
+  stroke: var(--color-ink-soft);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.matrix-wrap {
+  max-width: 100%;
+  max-height: min(70vh, 53rem);
+  overflow: auto;
+  scrollbar-color: var(--color-line-strong) var(--color-surface-muted);
+  scrollbar-width: thin;
+}
+
+.matrix-wrap[hidden],
+.mobile-board[hidden],
+.task-board[hidden] {
+  display: none;
+}
+
+.matrix {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 0.8rem;
+}
+
+.matrix th,
+.matrix td {
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.matrix thead th {
+  position: sticky;
+  z-index: 5;
+  top: var(--space-1);
+  background: var(--color-surface-soft);
+}
+
+.matrix .character-heading {
+  z-index: 8;
+  left: 0;
+  width: var(--character-column);
+  min-width: var(--character-column);
+  padding: 0 var(--space-5);
+  border-right-color: var(--color-line-strong);
+  text-align: left;
+}
+
+.matrix .group-heading {
+  height: 2.3rem;
+  padding: 0 var(--space-3);
+  color: var(--color-ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  text-align: left;
+}
+
+.matrix .group-heading[data-group="monthly"] {
+  background: var(--color-lavender);
+}
+
+.matrix .group-heading[data-group="daily"] {
+  background: var(--color-secondary);
+}
+
+.matrix .task-heading {
+  top: calc(2.3rem + var(--space-1));
+  width: var(--task-column);
+  min-width: var(--task-column);
+  height: 4.8rem;
+  padding: var(--space-2);
+  color: var(--color-ink);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.matrix .character-cell {
+  position: sticky;
+  z-index: 3;
+  left: 0;
+  width: var(--character-column);
+  min-width: var(--character-column);
+  padding: 0 var(--space-4);
+  border-right-color: var(--color-line-strong);
+  background: var(--color-surface);
+}
+
+.matrix tbody tr:hover .character-cell,
+.matrix tbody tr:hover td {
+  background: var(--color-surface-soft);
+}
+
+.character-profile {
+  display: grid;
+  grid-template-columns: 5.7rem minmax(0, 1fr);
+  min-height: 6.4rem;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.character-avatar {
+  position: relative;
+  display: grid;
+  width: 5.25rem;
+  height: 5.25rem;
+  place-items: end center;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-secondary);
+  overflow: hidden;
+}
+
+.character-avatar::after {
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.25rem;
+  left: 0.35rem;
+  height: 0.32rem;
+  border-radius: 50%;
+  background: var(--color-overlay);
+  content: "";
+  opacity: 0.12;
+}
+
+.character-avatar img {
+  position: relative;
+  z-index: 1;
+  width: 7.5rem;
+  height: 7.5rem;
+  object-fit: contain;
+  image-rendering: auto;
+  transform: scale(1.8);
+  transform-origin: 68% 78%;
+}
+
+.character-avatar__fallback {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  color: var(--color-primary-deep);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.character-copy {
+  min-width: 0;
+}
+
+.character-name {
+  display: block;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 0.83rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.character-meta {
+  display: block;
+  overflow: hidden;
+  margin-top: var(--space-1);
+  color: var(--color-ink-soft);
+  font-size: 0.68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.character-guild-stats {
+  display: grid;
+  margin: 0.42rem 0 0;
+  padding: 0.36rem 0 0;
+  gap: 0.12rem;
+  border-top: 1px dashed color-mix(in srgb, var(--color-warning) 72%, var(--color-line-strong));
+}
+
+.character-guild-stats > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+.character-guild-stats dt {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-ink-soft);
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.character-guild-stats dd {
+  margin: 0;
+  color: var(--color-primary-deep);
+  font-family: var(--font-label);
+  font-size: 0.61rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.task-cell {
+  width: var(--task-column);
+  height: 4.8rem;
+  padding: var(--space-2);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.task-toggle {
+  position: relative;
+  display: grid;
+  width: 2.85rem;
+  min-width: 2.85rem;
+  margin-inline: auto;
+  padding: 0;
+  place-items: center;
+  border-color: var(--color-line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-line-strong);
+  color: var(--color-ink-soft);
+}
+
+.task-toggle:hover {
+  border-color: var(--color-primary-strong);
+  background: var(--color-surface-soft);
+}
+
+.task-toggle:active {
+  box-shadow: 0 1px 0 var(--color-line-strong);
+  transform: translateY(2px);
+}
+
+.task-toggle svg {
+  width: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.task-toggle.is-done {
+  border-color: var(--color-success-strong);
+  background: var(--color-success);
+  box-shadow: 0 3px 0 var(--color-success-strong);
+  color: var(--color-success-ink);
+}
+
+.task-toggle.is-done:active {
+  box-shadow: 0 1px 0 var(--color-success-strong);
+}
+
+.task-toggle.is-api::after {
+  position: absolute;
+  top: -0.28rem;
+  right: -0.28rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-secondary-strong);
+  content: "";
+}
+
+.task-toggle.is-partial {
+  border-color: var(--color-secondary-strong);
+  background: var(--color-secondary);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.task-na,
+.task-unavailable {
+  display: inline-grid;
+  width: 2.85rem;
+  min-height: 2.75rem;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  color: var(--color-ink-faint);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.task-unavailable {
+  color: var(--color-error);
+}
+
+.mobile-board {
+  display: none;
+  padding: var(--space-3);
+  background: var(--color-surface-muted);
+}
+
+.mobile-character {
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  overflow: clip;
+}
+
+.mobile-character + .mobile-character {
+  margin-top: var(--space-3);
+}
+
+.mobile-character__head {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.mobile-character__empty {
+  margin: 0;
+  padding: var(--space-4);
+  color: var(--color-ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.mobile-character .character-profile {
+  min-height: 5.6rem;
+}
+
+.mobile-group {
+  padding: var(--space-4);
+}
+
+.mobile-group + .mobile-group {
+  border-top: 1px solid var(--color-line);
+}
+
+.mobile-group h3 {
+  margin: 0 0 var(--space-3);
+  color: var(--color-ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+}
+
+.mobile-tasks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.mobile-task {
+  display: flex;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: var(--space-2);
+  align-items: center;
+  gap: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-soft);
+}
+
+.mobile-task .task-toggle,
+.mobile-task .task-na,
+.mobile-task .task-unavailable {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.mobile-task__label {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+}
+
+.task-board {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface-muted);
+}
+
+.character-task-card {
+  display: grid;
+  grid-template-columns: var(--character-column) minmax(0, 1fr);
+  min-width: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 3px 0 var(--color-line);
+  overflow: clip;
+}
+
+.character-task-card__profile {
+  display: grid;
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  align-content: center;
+  border-right: 1px solid var(--color-line-strong);
+  background: var(--color-surface-soft);
+}
+
+.character-task-card__body {
+  display: grid;
+  min-width: 0;
+  align-content: center;
+}
+
+.character-task-group {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  min-width: 0;
+  padding: var(--space-3) var(--space-4);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.character-task-group + .character-task-group {
+  border-top: 1px solid var(--color-line);
+}
+
+.character-task-group h3 {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  letter-spacing: 0.025em;
+}
+
+.character-task-group h3 span {
+  display: inline-grid;
+  min-width: 1.35rem;
+  min-height: 1.35rem;
+  margin-left: var(--space-1);
+  padding-inline: 0.25rem;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+  color: var(--color-ink-soft);
+  font-size: 0.6rem;
+}
+
+.character-task-group[data-group="weekly-content"] {
+  border-inline-start: 3px solid var(--color-primary-strong);
+  background: color-mix(in srgb, var(--color-primary) 16%, var(--color-surface));
+}
+
+.character-task-group[data-group="guild"] {
+  border-inline-start: 3px solid var(--color-warning);
+  background: color-mix(in srgb, var(--color-warning) 23%, var(--color-surface));
+}
+
+.character-task-group[data-group="weekly-boss"] {
+  border-inline-start: 3px solid var(--color-coral);
+  background: color-mix(in srgb, var(--color-coral-soft) 80%, var(--color-surface));
+}
+
+.character-task-group[data-group="monthly-boss"],
+.character-task-group[data-group="monthly-content"] {
+  border-inline-start: 3px solid var(--color-lavender);
+  background: color-mix(in srgb, var(--color-lavender) 42%, var(--color-surface));
+}
+
+.character-task-group[data-group="daily"] {
+  border-inline-start: 3px solid var(--color-secondary-strong);
+  background: color-mix(in srgb, var(--color-secondary) 28%, var(--color-surface));
+}
+
+.character-task-group[data-group="monster-park"] {
+  border-inline-start: 3px solid var(--color-warning);
+  background: color-mix(in srgb, var(--color-warning) 28%, var(--color-surface));
+}
+
+.character-task-group[data-group="weekly-content"] h3 span {
+  background: color-mix(in srgb, var(--color-primary) 42%, var(--color-surface));
+}
+
+.character-task-group[data-group="guild"] h3 span {
+  background: color-mix(in srgb, var(--color-warning) 46%, var(--color-surface));
+}
+
+.character-task-group[data-group="weekly-boss"] h3 span {
+  background: color-mix(in srgb, var(--color-coral-soft) 100%, var(--color-surface));
+}
+
+.character-task-group[data-group="monthly-boss"] h3 span,
+.character-task-group[data-group="monthly-content"] h3 span {
+  background: color-mix(in srgb, var(--color-lavender) 72%, var(--color-surface));
+}
+
+.character-task-group[data-group="daily"] h3 span {
+  background: color-mix(in srgb, var(--color-secondary) 58%, var(--color-surface));
+}
+
+.character-task-group[data-group="monster-park"] h3 span {
+  background: color-mix(in srgb, var(--color-warning) 58%, var(--color-surface));
+}
+
+.character-tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  min-width: 0;
+  gap: var(--space-2);
+}
+
+.character-task {
+  display: flex;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: var(--space-2);
+  align-items: center;
+  gap: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.character-task:hover {
+  border-color: var(--color-primary-strong);
+  background: var(--color-surface-soft);
+}
+
+.character-task .task-toggle {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.character-task__label {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.character-task-card__empty {
+  margin: 0;
+  padding: var(--space-5);
+  color: var(--color-ink-soft);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.confirm-dialog {
+  width: min(calc(100% - 2rem), 27rem);
+  padding: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-float);
+}
+
+.confirm-dialog::backdrop {
+  background: var(--color-overlay);
+}
+
+.confirm-dialog form {
+  padding: var(--space-6);
+}
+
+.confirm-dialog__mark {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin-bottom: var(--space-4);
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--color-coral-soft);
+  color: var(--color-error);
+}
+
+.confirm-dialog h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: -0.035em;
+}
+
+.confirm-dialog p {
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink-soft);
+  font-size: 0.82rem;
+}
+
+.confirm-dialog__actions {
+  display: flex;
+  margin-top: var(--space-6);
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.confirm-dialog__actions .quiet-button {
+  margin-left: 0;
+}
+
+.character-picker-dialog {
+  width: min(calc(100% - 2rem), 45rem);
+  max-height: min(90dvh, 52rem);
+  padding: 0;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-float);
+  font-family: var(--font-body);
+  overflow: hidden;
+}
+
+.character-picker-dialog::backdrop {
+  background: var(--color-overlay);
+}
+
+.character-picker-dialog__layout {
+  display: grid;
+  max-height: min(90dvh, 52rem);
+  grid-template-rows: auto auto auto minmax(8rem, 1fr) auto;
+}
+
+.character-picker-dialog__header {
+  display: flex;
+  padding: var(--space-3) var(--space-5);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.character-picker-dialog__header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.character-picker-dialog__close {
+  flex: 0 0 auto;
+}
+
+.character-picker-dialog__tools {
+  display: flex;
+  padding: var(--space-4) var(--space-5) var(--space-2);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.character-picker-search {
+  flex: 1 1 auto;
+}
+
+.character-picker-dialog__bulk {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--space-2);
+}
+
+.character-picker-dialog__bulk .quiet-button,
+.character-picker-dialog__actions .quiet-button {
+  margin-left: 0;
+}
+
+.character-picker-dialog__status {
+  display: flex;
+  min-height: 2.3rem;
+  padding: var(--space-1) var(--space-5) var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-ink-soft);
+  font-size: 0.72rem;
+}
+
+.character-picker-dialog__status strong {
+  color: var(--color-primary-deep);
+  font-family: var(--font-body);
+}
+
+.character-picker-dialog__status span:not(:empty) {
+  color: var(--color-error);
+  font-weight: 800;
+}
+
+.character-picker-list {
+  display: grid;
+  min-height: 8rem;
+  padding: var(--space-2) var(--space-5) var(--space-5);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: var(--space-2);
+  overflow-y: auto;
+  scrollbar-color: var(--color-line-strong) var(--color-surface-muted);
+  scrollbar-width: thin;
+}
+
+.character-picker-list[hidden],
+.character-picker-empty[hidden] {
+  display: none;
+}
+
+.character-picker-list[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.55;
+}
+
+.character-picker-item {
+  display: grid;
+  min-width: 0;
+  min-height: 6.4rem;
+  padding: var(--space-2) var(--space-3);
+  grid-template-columns: 1.25rem 5.7rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.character-picker-item:hover {
+  border-color: var(--color-secondary-strong);
+  background: var(--color-surface-soft);
+}
+
+.character-picker-item:active {
+  transform: translateY(1px);
+}
+
+.character-picker-item:focus-within {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.character-picker-item.is-selected {
+  border-color: var(--color-primary-strong);
+  background: var(--color-surface-soft);
+}
+
+.character-picker-item input {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--color-primary-deep);
+  cursor: pointer;
+}
+
+.character-picker-item input:focus-visible {
+  outline: 0;
+}
+
+.character-picker-item .character-avatar {
+  width: 5.25rem;
+  height: 5.25rem;
+}
+
+.character-picker-item .character-avatar img {
+  width: 7.5rem;
+  height: 7.5rem;
+  transform: scale(1.8);
+}
+
+.character-picker-empty {
+  display: grid;
+  min-height: 10rem;
+  padding: var(--space-6);
+  place-items: center;
+  align-content: center;
+  color: var(--color-ink-soft);
+  text-align: center;
+}
+
+.character-picker-empty strong {
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+}
+
+.character-picker-empty p {
+  margin: var(--space-1) 0 0;
+  font-size: 0.75rem;
+}
+
+.character-picker-dialog__actions {
+  display: flex;
+  padding: var(--space-4) var(--space-5);
+  justify-content: flex-end;
+  gap: var(--space-2);
+  border-top: 1px solid var(--color-line);
+  background: var(--color-surface-soft);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .progress-track span { transition: none; }
+  .loading-state__leaf,
+  .icon-button.is-loading svg { animation: none; }
+}
+
+@media (max-width: 60rem) {
+  .topbar__inner {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .sync-status span:last-child {
+    display: none;
+  }
+
+  .control-row {
+    flex-wrap: wrap;
+  }
+
+  .search-field {
+    flex-basis: 15rem;
+  }
+}
+
+@media (max-width: 48rem) {
+  :root {
+    --header-height: 4.7rem;
+  }
+
+  .topbar__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr;
+    gap: 0 var(--space-3);
+  }
+
+  .sync-area {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .tabs {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .tab {
+    flex: 1;
+    min-width: 0;
+    padding-inline: var(--space-3);
+  }
+
+  .shell {
+    padding-top: var(--space-6);
+  }
+
+  .workbench-head {
+    align-items: start;
+  }
+
+  .quiet-button {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .shell,
+  .topbar__inner {
+    width: calc(100% - 2rem);
+    margin-inline: auto;
+  }
+
+  .workbench-head {
+    display: block;
+  }
+
+  .workbench-head h1 {
+    font-size: 1.7rem;
+  }
+
+  .reset-panel {
+    display: inline-flex;
+    margin-top: var(--space-2);
+    align-items: center;
+    text-align: left;
+  }
+
+  .control-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .search-field {
+    grid-column: 1 / -1;
+  }
+
+  .filter-chips {
+    grid-column: 1 / -1;
+    max-width: 100%;
+    overflow-x: auto;
+    padding-bottom: var(--space-1);
+  }
+
+  .quiet-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .character-picker-dialog {
+    width: calc(100% - 2rem);
+    max-height: 94dvh;
+  }
+
+  .character-picker-dialog__layout {
+    max-height: 94dvh;
+  }
+
+  .character-picker-dialog__header,
+  .character-picker-dialog__tools,
+  .character-picker-list,
+  .character-picker-dialog__actions {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+
+  .character-picker-dialog__tools {
+    display: grid;
+  }
+
+  .character-picker-dialog__bulk {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .character-picker-dialog__bulk .quiet-button {
+    width: 100%;
+    grid-column: auto;
+  }
+
+  .character-picker-dialog__status {
+    padding-right: var(--space-4);
+    padding-left: var(--space-4);
+  }
+
+  .character-picker-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .character-picker-dialog__actions > button {
+    flex: 1 1 0;
+  }
+
+  .board__topline {
+    align-items: start;
+  }
+
+  .board {
+    border: 0;
+    border-radius: 0;
+    background: var(--color-transparent);
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .board__topline {
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    background: var(--color-surface);
+  }
+
+  .legend {
+    display: none;
+  }
+
+  .matrix-wrap {
+    display: none;
+  }
+
+  .mobile-board:not([hidden]) {
+    display: block;
+  }
+
+  .task-board {
+    padding: var(--space-3);
+  }
+
+  .character-task-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .character-task-card__profile {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-line-strong);
+  }
+
+  .character-task-group {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-4);
+  }
+
+  .character-tasks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 23.5rem) {
+  .sync-status {
+    display: none;
+  }
+
+  .api-key-dialog form {
+    padding: var(--space-4);
+  }
+
+  .api-key-dialog__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .api-key-dialog__actions .danger-button {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .api-key-dialog__actions .primary-button {
+    width: 100%;
+  }
+
+  .mobile-tasks {
+    grid-template-columns: 1fr;
+  }
+
+  .character-tasks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+    </style>
+    <script type="module">
+// 단일 HTML 모드 표식입니다. API 키는 사용자가 브라우저에서 직접 입력합니다.
+globalThis.MAPLE_STANDALONE = true;
+
+const STORAGE_KEY = 'maple-check:local-checks:v1';
+// v1은 첫 실행에서 모든 캐릭터를 자동 선택했으므로 새 선택 흐름과 분리한다.
+const CHARACTER_SELECTION_KEY = 'maple-check:selected-character-ids:v2';
+const API_KEY_STORAGE_KEY = 'maple-check:nexon-api-key:v1';
+const KST_TIME_ZONE = 'Asia/Seoul';
+const SCHEDULER_CONCURRENCY = 5;
+const BASIC_INFO_CONCURRENCY = 6;
+const NEXON_API_BASE = 'https://open.api.nexon.com/maplestory/v1';
+const IS_STANDALONE = globalThis.MAPLE_STANDALONE === true;
+let standaloneApiKey = '';
+let apiKeyStorageWarning = '';
+let characterPickerObserver = null;
+let characterPickerPreviewGeneration = 0;
+const basicInfoPromises = new Map();
+const CHECK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 12.5 3.6 3.6 7.6-8.2"/></svg>';
+
+const dom = {
+  tabs: [...document.querySelectorAll('[data-view]')],
+  syncStatus: document.querySelector('#syncStatus'),
+  refreshButton: document.querySelector('#refreshButton'),
+  apiKeySettingsButton: document.querySelector('#apiKeySettingsButton'),
+  pageTitle: document.querySelector('#pageTitle'),
+  resetLabel: document.querySelector('#resetLabel'),
+  resetCountdown: document.querySelector('#resetCountdown'),
+  characterSearch: document.querySelector('#characterSearch'),
+  filterChips: [...document.querySelectorAll('[data-filter]')],
+  characterPickerButton: document.querySelector('#characterPickerButton'),
+  characterPickerCount: document.querySelector('#characterPickerCount'),
+  resetLocalButton: document.querySelector('#resetLocalButton'),
+  notice: document.querySelector('#notice'),
+  noticeText: document.querySelector('#noticeText'),
+  dismissNotice: document.querySelector('#dismissNotice'),
+  boardTitle: document.querySelector('#boardTitle'),
+  loadingState: document.querySelector('#loadingState'),
+  loadingDetail: document.querySelector('#loadingDetail'),
+  emptyState: document.querySelector('#emptyState'),
+  taskBoard: document.querySelector('#taskBoard'),
+  resetDialog: document.querySelector('#resetDialog'),
+  apiKeyDialog: document.querySelector('#apiKeyDialog'),
+  apiKeyForm: document.querySelector('#apiKeyForm'),
+  apiKeyDialogTitle: document.querySelector('#apiKeyDialogTitle'),
+  apiKeyDialogDescription: document.querySelector('#apiKeyDialogDescription'),
+  apiKeyDialogClose: document.querySelector('#apiKeyDialogClose'),
+  apiKeyInput: document.querySelector('#apiKeyInput'),
+  toggleApiKeyVisibility: document.querySelector('#toggleApiKeyVisibility'),
+  apiKeyDialogStatus: document.querySelector('#apiKeyDialogStatus'),
+  deleteApiKeyButton: document.querySelector('#deleteApiKeyButton'),
+  characterPickerDialog: document.querySelector('#characterPickerDialog'),
+  characterPickerTitle: document.querySelector('#characterPickerTitle'),
+  characterPickerClose: document.querySelector('#characterPickerClose'),
+  characterPickerSearch: document.querySelector('#characterPickerSearch'),
+  characterPickerList: document.querySelector('#characterPickerList'),
+  characterPickerEmpty: document.querySelector('#characterPickerEmpty'),
+  characterPickerDraftCount: document.querySelector('#characterPickerDraftCount'),
+  characterPickerError: document.querySelector('#characterPickerError'),
+  selectAllCharacters: document.querySelector('#selectAllCharacters'),
+  clearSelectedCharacters: document.querySelector('#clearSelectedCharacters'),
+  cancelCharacterSelection: document.querySelector('#cancelCharacterSelection'),
+  applyCharacterSelection: document.querySelector('#applyCharacterSelection'),
+};
+
+function readStandaloneApiKey() {
+  if (!IS_STANDALONE) return '';
+  try {
+    return String(localStorage.getItem(API_KEY_STORAGE_KEY) || '').trim();
+  } catch {
+    apiKeyStorageWarning = '브라우저 저장 공간을 사용할 수 없어 API 키는 이 탭을 닫을 때까지만 유지됩니다.';
+    return '';
+  }
+}
+
+function saveStandaloneApiKey(apiKey) {
+  standaloneApiKey = apiKey;
+  try {
+    localStorage.setItem(API_KEY_STORAGE_KEY, apiKey);
+    if (localStorage.getItem(API_KEY_STORAGE_KEY) !== apiKey) throw new Error('저장 확인 실패');
+    apiKeyStorageWarning = '';
+    return true;
+  } catch {
+    apiKeyStorageWarning = '브라우저 저장 공간을 사용할 수 없어 API 키는 이 탭을 닫을 때까지만 유지됩니다.';
+    return false;
+  }
+}
+
+function removeStandaloneApiKey() {
+  standaloneApiKey = '';
+  try {
+    localStorage.removeItem(API_KEY_STORAGE_KEY);
+  } catch {
+    // 메모리에 보관한 키는 이미 제거했으므로 현재 탭에서는 즉시 적용된다.
+  }
+}
+
+function showApiKeyDialog(required = false, status = '') {
+  if (!IS_STANDALONE) return;
+  dom.apiKeyDialog.dataset.required = String(required);
+  dom.apiKeyDialogTitle.textContent = required ? 'Nexon API 키 입력' : 'Nexon API 키 설정';
+  dom.apiKeyDialogDescription.textContent = required
+    ? '내 캐릭터를 불러올 API 키를 입력해 주세요. 키는 이 브라우저에만 저장됩니다.'
+    : '새 키를 입력하면 바로 다시 불러옵니다. 기존 키는 화면에 표시하지 않습니다.';
+  dom.apiKeyDialogClose.hidden = required;
+  dom.deleteApiKeyButton.hidden = required || !standaloneApiKey;
+  dom.apiKeyInput.value = '';
+  dom.apiKeyInput.type = 'password';
+  dom.toggleApiKeyVisibility.textContent = '보기';
+  dom.toggleApiKeyVisibility.setAttribute('aria-pressed', 'false');
+  dom.apiKeyDialogStatus.textContent = status;
+  if (!dom.apiKeyDialog.open) dom.apiKeyDialog.showModal();
+  requestAnimationFrame(() => dom.apiKeyInput.focus());
+}
+
+const state = {
+  view: location.hash === '#daily' ? 'daily' : 'weekly',
+  filter: 'all',
+  search: '',
+  loading: true,
+  allCharacters: [],
+  characters: [],
+  selectedCharacterIds: null,
+  selectionDraft: new Set(),
+  selectionSearch: '',
+  selectionApplying: false,
+  selectionRequired: false,
+  tasks: { weekly: [], monthly: [], daily: [] },
+  localChecks: readChecks(),
+  schedulerLoaded: 0,
+  schedulerUnavailable: 0,
+  schedulerErrors: 0,
+};
+
+function readSelectedCharacterIds() {
+  try {
+    const stored = localStorage.getItem(CHARACTER_SELECTION_KEY);
+    if (stored === null) return null;
+    const parsed = JSON.parse(stored);
+    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveSelectedCharacterIds() {
+  try {
+    localStorage.setItem(CHARACTER_SELECTION_KEY, JSON.stringify([...state.selectedCharacterIds]));
+  } catch {
+    showNotice('캐릭터 선택을 브라우저에 저장하지 못했습니다. 다음 방문 때 다시 선택해 주세요.', true);
+  }
+}
+
+function removeSelectedCharacterIds() {
+  try {
+    localStorage.removeItem(CHARACTER_SELECTION_KEY);
+  } catch {
+    // 새 API 키에서는 메모리 선택 상태도 초기화하므로 저장소 삭제 실패가 로딩을 막지는 않는다.
+  }
+}
+
+function readChecks() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveChecks() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state.localChecks));
+  } catch {
+    showNotice('브라우저 저장 공간을 사용할 수 없어 이번 체크가 새로고침 후 유지되지 않을 수 있어요.', true);
+  }
+}
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#039;');
+}
+
+function toBoolean(value) {
+  if (typeof value === 'boolean') return value;
+  if (typeof value === 'number') return value > 0;
+  return ['true', 'y', 'yes', '1', '완료'].includes(String(value ?? '').trim().toLowerCase());
+}
+
+function normalizeContentName(value) {
+  return String(value ?? '')
+    .normalize('NFKC')
+    .replace(/\s+/g, '');
+}
+
+const GUILD_SCORE_CONTENT_NAMES = new Set([
+  '[길드]지하수로',
+  '[길드]플래그레이스',
+]);
+
+// 배열 순서는 프로필에 표시할 순서이며, label은 프로필용 짧은 이름이다.
+const PROFILE_GUILD_SCORE_TASKS = Object.freeze([
+  Object.freeze({ contentName: '[길드]주간미션포인트', label: '주간 미션', maxCount: 10 }),
+  Object.freeze({ contentName: '[길드]지하수로', label: '수로' }),
+]);
+
+function isGuildScoreContent(item) {
+  return GUILD_SCORE_CONTENT_NAMES.has(normalizeContentName(item?.content_name));
+}
+
+function getProfileGuildScoreTask(item) {
+  const name = normalizeContentName(item?.content_name ?? item?.label);
+  return PROFILE_GUILD_SCORE_TASKS.find((task) => task.contentName === name) || null;
+}
+
+function normalizeNowCount(value) {
+  if (typeof value !== 'number' && !(typeof value === 'string' && value.trim())) return null;
+  const count = Number(value);
+  return Number.isFinite(count) && count >= 0 ? count : null;
+}
+
+function getKstParts(date = new Date()) {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: KST_TIME_ZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(date);
+  return Object.fromEntries(parts.map(({ type, value }) => [type, Number(value)]));
+}
+
+function toIsoDate(year, month, day) {
+  const value = new Date(Date.UTC(year, month - 1, day));
+  return [
+    value.getUTCFullYear(),
+    String(value.getUTCMonth() + 1).padStart(2, '0'),
+    String(value.getUTCDate()).padStart(2, '0'),
+  ].join('-');
+}
+
+function resetInfo(view = state.view, now = new Date()) {
+  const { year, month, day } = getKstParts(now);
+  const today = new Date(Date.UTC(year, month - 1, day));
+  const weekday = today.getUTCDay();
+
+  if (view === 'daily') {
+    const target = Date.UTC(year, month - 1, day + 1) - (9 * 60 * 60 * 1000);
+    return { label: '일일 초기화까지', target };
+  }
+
+  const daysUntilThursday = (4 - weekday + 7) % 7 || 7;
+  const target = Date.UTC(year, month - 1, day + daysUntilThursday) - (9 * 60 * 60 * 1000);
+  return { label: '주간 초기화까지', target };
+}
+
+function periodBucket(group, now = new Date()) {
+  const { year, month, day } = getKstParts(now);
+  const today = new Date(Date.UTC(year, month - 1, day));
+  if (group === 'daily') return `d:${toIsoDate(year, month, day)}`;
+  if (group === 'monthly') return `m:${year}-${String(month).padStart(2, '0')}`;
+  const daysSinceThursday = (today.getUTCDay() - 4 + 7) % 7;
+  return `w:${toIsoDate(year, month, day - daysSinceThursday)}`;
+}
+
+function formatCountdown(milliseconds) {
+  const totalMinutes = Math.max(0, Math.floor(milliseconds / 60_000));
+  const days = Math.floor(totalMinutes / 1_440);
+  const hours = Math.floor((totalMinutes % 1_440) / 60);
+  const minutes = totalMinutes % 60;
+  if (days > 0) return `${days}일 ${hours}시간`;
+  return `${hours}시간 ${minutes}분`;
+}
+
+function updateClock() {
+  const now = new Date();
+  const reset = resetInfo(state.view, now);
+  dom.resetLabel.textContent = reset.label;
+  dom.resetCountdown.textContent = formatCountdown(reset.target - now.getTime());
+}
+
+function normalizeCharacter(raw, index) {
+  return {
+    id: raw.ocid || `character-${index}`,
+    name: raw.character_name || `캐릭터 ${index + 1}`,
+    image: raw.character_image || '',
+    level: Number(raw.character_level) || 0,
+    job: raw.character_class || '직업 정보 없음',
+    world: raw.world_name || '',
+    basicAvailable: raw.basic_info_available !== false,
+    basicStatus: raw.character_image ? 'ready' : 'idle',
+    basicAttempts: 0,
+    scheduler: null,
+    schedulerStatus: 'idle',
+    content: new Map(),
+  };
+}
+
+function taskId(group, kind, item) {
+  const bits = [group, kind, item.content_name, kind === 'boss' ? '' : item.difficulty, item.cycle]
+    .filter(Boolean)
+    .map((value) => String(value).trim());
+  return bits.join(':');
+}
+
+function taskLabel(kind, item) {
+  const name = String(item.content_name || '이름 없는 콘텐츠').trim();
+  return name;
+}
+
+function isEpicDungeonContent(item) {
+  return normalizeContentName(item?.content_name).startsWith('에픽던전');
+}
+
+function itemAvailable(kind, item) {
+  if (!Object.hasOwn(item, 'registration_flag')) return kind !== 'boss';
+  return toBoolean(item.registration_flag);
+}
+
+function itemComplete(kind, item) {
+  if (kind === 'boss') return toBoolean(item.complete_flag);
+  const max = Number(item.max_count) || 0;
+  const now = normalizeNowCount(item.now_count) ?? 0;
+  const questState = String(item.quest_state || '').trim();
+  const questComplete = questState === '2' || questState.includes('완료');
+  const epicDungeonComplete = isEpicDungeonContent(item) && now > 0;
+  const guildScoreComplete = isGuildScoreContent(item) && now > 0;
+  return (max > 0 && now >= max) || questComplete || epicDungeonComplete || guildScoreComplete || toBoolean(item.complete_flag);
+}
+
+function shouldShowContent(group, kind, item, registered, complete) {
+  if (kind === 'boss') return registered || complete;
+  const isWeeklyEpicDungeon = group === 'weekly' && isEpicDungeonContent(item);
+  return registered || isWeeklyEpicDungeon;
+}
+
+function itemPartial(item) {
+  const max = Number(item.max_count) || 0;
+  const now = Number(item.now_count) || 0;
+  return max > 0 && now > 0 && now < max ? `${now}/${max}` : '';
+}
+
+function addContent(character, group, kind, item) {
+  if (!item || !item.content_name) return;
+  const id = taskId(group, kind, item);
+  const complete = itemComplete(kind, item);
+  const registered = itemAvailable(kind, item);
+  const nowCount = normalizeNowCount(item.now_count);
+  const task = {
+    id,
+    group,
+    kind,
+    label: taskLabel(kind, item),
+    order: Number(item.list_order_no) || 9_999,
+  };
+  const next = {
+    task,
+    // 보스는 스케줄러 등록 항목과 실제 처치 기록의 합집합만 표시한다.
+    // 에픽 던전은 API registration_flag가 false여도 수행 대상이므로 주간 목록에 유지한다.
+    available: shouldShowContent(group, kind, item, registered, complete),
+    registered,
+    complete,
+    nowCount,
+    partial: itemPartial(item),
+    detail: kind === 'boss' ? String(item.difficulty || '').trim() : '',
+  };
+  const existing = character.content.get(id);
+  if (next.nowCount === null && existing?.nowCount !== null && existing?.nowCount !== undefined) {
+    next.nowCount = existing.nowCount;
+  }
+  if (existing?.available && !next.available) return;
+  if (existing?.complete && !next.complete) return;
+  character.content.set(id, next);
+}
+
+function cycleKind(cycle) {
+  const normalized = String(cycle || '').toLowerCase();
+  if (normalized.includes('daily') || normalized.includes('일')) return 'daily';
+  if (normalized.includes('monthly') || normalized.includes('월')) return 'monthly';
+  return 'weekly';
+}
+
+function indexCharacterContent(character) {
+  const scheduler = character.scheduler || {};
+  const dailyContents = Array.isArray(scheduler.daily_contents) ? scheduler.daily_contents : [];
+  const weeklyContents = Array.isArray(scheduler.weekly_contents) ? scheduler.weekly_contents : [];
+  const bossContents = Array.isArray(scheduler.boss_contents) ? scheduler.boss_contents : [];
+
+  dailyContents.forEach((item) => addContent(character, 'daily', 'content', item));
+  weeklyContents.forEach((item) => addContent(character, 'weekly', 'content', item));
+  bossContents.forEach((item) => {
+    const group = cycleKind(item.cycle);
+    if (group === 'daily') return;
+    addContent(character, group, 'boss', item);
+  });
+}
+
+function buildTaskRegistry() {
+  const registry = { weekly: new Map(), monthly: new Map(), daily: new Map() };
+  state.characters.forEach((character) => {
+    character.content.forEach(({ task, available, complete }) => {
+      if (available || complete) registry[task.group].set(task.id, task);
+    });
+  });
+  for (const group of Object.keys(registry)) {
+    state.tasks[group] = [...registry[group].values()].sort(compareTasks);
+  }
+}
+
+async function mapWithConcurrency(items, limit, mapper) {
+  let cursor = 0;
+  async function worker() {
+    while (cursor < items.length) {
+      const index = cursor++;
+      await mapper(items[index], index);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+}
+
+async function fetchNexonDirect(endpoint, searchParams = []) {
+  const apiKey = standaloneApiKey;
+  if (!apiKey) {
+    throw new Error('Nexon Open API 키를 먼저 입력해 주세요.');
+  }
+
+  const requestUrl = new URL(`${NEXON_API_BASE}${endpoint}`);
+  for (const [key, value] of searchParams) requestUrl.searchParams.set(key, value);
+
+  let response;
+  try {
+    response = await fetch(requestUrl, {
+      headers: {
+        accept: 'application/json',
+        'x-nxopen-api-key': apiKey,
+      },
+      signal: AbortSignal.timeout(12_000),
+    });
+  } catch {
+    const error = new Error('Nexon Open API에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.');
+    error.status = 0;
+    throw error;
+  }
+
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error('Nexon Open API에서 캐릭터 정보를 불러오지 못했습니다.');
+    error.status = response.status;
+    throw error;
+  }
+  return payload;
+}
+
+async function fetchStandaloneJson(url) {
+  const requestUrl = new URL(url, 'https://standalone.local');
+
+  if (requestUrl.pathname === '/api/character/list') {
+    const list = await fetchNexonDirect('/character/list');
+    const accounts = Array.isArray(list.account_list) ? list.account_list : [];
+    const characters = accounts.flatMap((account) =>
+      Array.isArray(account?.character_list) ? account.character_list : [],
+    );
+    return { characters };
+  }
+
+  if (requestUrl.pathname === '/api/character/basic') {
+    const ocid = requestUrl.searchParams.get('ocid')?.trim();
+    if (!ocid) {
+      const error = new Error('올바른 캐릭터 식별자(ocid)가 필요합니다.');
+      error.status = 400;
+      throw error;
+    }
+    return fetchNexonDirect('/character/basic', [['ocid', ocid]]);
+  }
+
+  // 이전 단일 파일과의 호환을 위해 기존 집계 경로도 유지한다.
+  if (requestUrl.pathname === '/api/characters') {
+    const { characters } = await fetchStandaloneJson('/api/character/list');
+    const detailedCharacters = new Array(characters.length);
+    await mapWithConcurrency(characters, BASIC_INFO_CONCURRENCY, async (character, index) => {
+      try {
+        const basic = await fetchNexonDirect('/character/basic', [['ocid', character.ocid]]);
+        detailedCharacters[index] = { ...character, ...basic, ocid: character.ocid };
+      } catch {
+        // 한 캐릭터의 상세정보 실패로 전체 목록을 숨기지 않는다.
+        detailedCharacters[index] = { ...character, basic_info_available: false };
+      }
+    });
+    return { characters: detailedCharacters };
+  }
+
+  if (requestUrl.pathname === '/api/character/scheduler') {
+    const ocid = requestUrl.searchParams.get('ocid')?.trim();
+    if (!ocid) {
+      const error = new Error('올바른 캐릭터 식별자(ocid)가 필요합니다.');
+      error.status = 400;
+      throw error;
+    }
+    try {
+      return await fetchNexonDirect('/scheduler/character-state', [['ocid', ocid]]);
+    } catch (error) {
+      if (error.status === 400 || error.status === 404) {
+        return {
+          scheduler_available: false,
+          reason: 'RECENT_CHARACTER_STATE_NOT_AVAILABLE',
+        };
+      }
+      throw error;
+    }
+  }
+
+  const error = new Error('요청한 데이터를 찾을 수 없습니다.');
+  error.status = 404;
+  throw error;
+}
+
+async function fetchJson(url) {
+  if (IS_STANDALONE) return fetchStandaloneJson(url);
+
+  const response = await fetch(url, { headers: { accept: 'application/json' } });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(payload?.error?.message || '데이터를 불러오지 못했습니다.');
+    error.status = response.status;
+    error.code = payload?.error?.code;
+    throw error;
+  }
+  return payload;
+}
+
+function resolveCharacterSelection(storedIds, characters, forceSelection = false) {
+  const knownIds = new Set(characters.map((character) => character.id));
+  const selected = forceSelection || storedIds === null
+    ? new Set()
+    : new Set(storedIds.filter((id) => knownIds.has(id)));
+  return {
+    selected,
+    required: characters.length > 0 && selected.size === 0,
+  };
+}
+
+function reconcileCharacterSelection(characters, { forceSelection = false } = {}) {
+  const result = resolveCharacterSelection(readSelectedCharacterIds(), characters, forceSelection);
+  const selected = result.selected;
+  state.selectedCharacterIds = selected;
+  state.selectionRequired = result.required;
+  if (!result.required) saveSelectedCharacterIds();
+  syncSelectedCharacters();
+  return result;
+}
+
+function syncSelectedCharacters() {
+  state.characters = state.allCharacters.filter((character) => state.selectedCharacterIds?.has(character.id));
+  updateCharacterPickerButton();
+}
+
+function updateSchedulerCounts() {
+  state.schedulerLoaded = state.characters.filter((character) => character.schedulerStatus === 'ready').length;
+  state.schedulerUnavailable = state.characters.filter((character) => character.schedulerStatus === 'unavailable').length;
+  state.schedulerErrors = state.characters.filter((character) => character.schedulerStatus === 'error').length;
+}
+
+function mergeCharacterBasic(character, basic) {
+  character.name = basic.character_name || character.name;
+  character.image = basic.character_image || character.image;
+  character.level = Number(basic.character_level) || character.level;
+  character.job = basic.character_class || character.job;
+  character.world = basic.world_name || character.world;
+  character.basicAvailable = true;
+  character.basicStatus = 'ready';
+  return character;
+}
+
+function ensureCharacterBasic(character, { retryFailure = false } = {}) {
+  if (character.basicStatus === 'ready') return Promise.resolve(character);
+  const pending = basicInfoPromises.get(character.id);
+  if (pending) {
+    return retryFailure
+      ? pending.then(() => ensureCharacterBasic(character, { retryFailure: true }))
+      : pending;
+  }
+  if (character.basicStatus === 'error' && (!retryFailure || character.basicAttempts >= 2)) {
+    return Promise.resolve(character);
+  }
+
+  character.basicStatus = 'loading';
+  character.basicAttempts = (Number(character.basicAttempts) || 0) + 1;
+  const request = fetchJson(`/api/character/basic?ocid=${encodeURIComponent(character.id)}`)
+    .then((basic) => mergeCharacterBasic(character, basic))
+    .catch(() => {
+      // 목록 정보와 글자 아바타를 유지하고, 선택 적용 시 한 차례 재시도할 수 있게 한다.
+      character.basicAvailable = false;
+      character.basicStatus = 'error';
+      return character;
+    })
+    .finally(() => {
+      if (basicInfoPromises.get(character.id) === request) basicInfoPromises.delete(character.id);
+    });
+  basicInfoPromises.set(character.id, request);
+  return request;
+}
+
+function charactersNeedingBasic(characters, retryFailures = false) {
+  return characters.filter((character) => character.basicStatus === 'loading'
+    || character.basicStatus === 'idle'
+    || (retryFailures && character.basicStatus === 'error' && character.basicAttempts < 2));
+}
+
+async function loadCharacterBasics(characters, { force = false, retryFailures = false, progress } = {}) {
+  const targets = charactersNeedingBasic(characters, force || retryFailures);
+  let completed = 0;
+  await mapWithConcurrency(targets, BASIC_INFO_CONCURRENCY, async (character) => {
+    await ensureCharacterBasic(character, { retryFailure: force || retryFailures });
+    completed += 1;
+    progress?.(completed, targets.length);
+  });
+}
+
+async function loadCharacterSchedulers(characters, { force = false, progress } = {}) {
+  const targets = force
+    ? characters
+    : characters.filter((character) => character.schedulerStatus === 'idle');
+
+  if (force) {
+    targets.forEach((character) => {
+      character.scheduler = null;
+      character.schedulerStatus = 'idle';
+      character.content = new Map();
+    });
+  }
+
+  let completed = 0;
+  await mapWithConcurrency(targets, SCHEDULER_CONCURRENCY, async (character) => {
+    character.schedulerStatus = 'loading';
+    try {
+      character.scheduler = await fetchJson(`/api/character/scheduler?ocid=${encodeURIComponent(character.id)}`);
+      if (character.scheduler.scheduler_available === false) {
+        character.schedulerStatus = 'unavailable';
+      } else {
+        character.schedulerStatus = 'ready';
+        indexCharacterContent(character);
+      }
+    } catch (error) {
+      if (error.status === 404 || error.code === 'SCHEDULER_NOT_AVAILABLE') {
+        character.schedulerStatus = 'unavailable';
+      } else {
+        character.schedulerStatus = 'error';
+      }
+    } finally {
+      completed += 1;
+      progress?.(completed, targets.length);
+    }
+  });
+  updateSchedulerCounts();
+}
+
+async function loadDashboard({ forceSelection = false } = {}) {
+  // 이전 목록 객체를 대상으로 진행 중이던 preview 응답이 새 목록 로딩에 섞이지 않게 한다.
+  basicInfoPromises.clear();
+  disconnectCharacterPickerPreview();
+  state.loading = true;
+  state.schedulerLoaded = 0;
+  state.schedulerUnavailable = 0;
+  state.schedulerErrors = 0;
+  state.allCharacters = [];
+  state.characters = [];
+  state.tasks = { weekly: [], monthly: [], daily: [] };
+  updateCharacterPickerButton();
+  setLoading(true);
+  setSyncStatus('loading', '불러오는 중');
+  dom.refreshButton.classList.add('is-loading');
+  dom.refreshButton.disabled = true;
+  dom.refreshButton.setAttribute('aria-busy', 'true');
+  hideNotice();
+
+  try {
+    const result = await fetchJson('/api/character/list');
+    const rawCharacters = Array.isArray(result.characters) ? result.characters : [];
+    state.allCharacters = rawCharacters
+      .map(normalizeCharacter)
+      .sort((a, b) => b.level - a.level || a.name.localeCompare(b.name, 'ko'));
+
+    if (state.allCharacters.length === 0) {
+      throw new Error('API 키에 연결된 캐릭터를 찾지 못했습니다.');
+    }
+
+    const selection = reconcileCharacterSelection(state.allCharacters, { forceSelection });
+    if (selection.required) {
+      state.loading = false;
+      setSyncStatus('loading', '캐릭터 선택 필요');
+      render();
+      openCharacterPicker({ required: true });
+      return;
+    }
+
+    dom.loadingDetail.textContent = `0 / ${state.characters.length} 캐릭터의 정보를 불러오는 중입니다.`;
+    await loadCharacterBasics(state.characters, { force: true, progress: (current) => {
+      dom.loadingDetail.textContent = `${current} / ${state.characters.length} 캐릭터의 정보를 불러왔어요.`;
+    }});
+
+    dom.loadingDetail.textContent = `0 / ${state.characters.length} 캐릭터의 스케줄을 확인하는 중입니다.`;
+    await loadCharacterSchedulers(state.characters, { force: true, progress: (current) => {
+      dom.loadingDetail.textContent = `${current} / ${state.characters.length} 캐릭터의 스케줄을 확인했어요.`;
+    }});
+
+    buildTaskRegistry();
+    state.loading = false;
+    if (state.schedulerErrors > 0) {
+      showNotice(`${state.schedulerErrors}개 캐릭터는 API 상태를 불러오지 못했습니다. 다른 캐릭터는 그대로 표시했어요.`, true);
+      setSyncStatus('error', `${state.schedulerErrors}개 오류`);
+    } else if (state.schedulerUnavailable > 0) {
+      showNotice(`${state.schedulerUnavailable}개 캐릭터는 최근 접속 기록이 없어 콘텐츠 상태를 제공하지 않습니다.`);
+      setSyncStatus('ready', '동기화 완료');
+    } else {
+      setSyncStatus('ready', '동기화 완료');
+    }
+    render();
+  } catch (error) {
+    state.loading = false;
+    state.characters = [];
+    state.allCharacters = [];
+    state.selectedCharacterIds = null;
+    updateCharacterPickerButton();
+    setSyncStatus('error', '연결 확인 필요');
+    const configurationHint = IS_STANDALONE
+      ? '저장한 API 키와 Nexon Open API 상태를 확인해 주세요.'
+      : 'config.json의 API 키와 Nexon Open API 상태를 확인해 주세요.';
+    showNotice(`${error.message} ${configurationHint}`, true);
+    render();
+    if (IS_STANDALONE && [400, 401, 403].includes(error.status)) {
+      showApiKeyDialog(true, 'API 키가 올바른지 확인하고 다시 입력해 주세요.');
+    }
+  } finally {
+    dom.refreshButton.classList.remove('is-loading');
+    dom.refreshButton.disabled = false;
+    dom.refreshButton.removeAttribute('aria-busy');
+    if (apiKeyStorageWarning) showNotice(apiKeyStorageWarning, true);
+  }
+}
+
+function setLoading(isLoading) {
+  dom.loadingState.hidden = !isLoading;
+  dom.taskBoard.hidden = true;
+  dom.emptyState.hidden = true;
+}
+
+function setSyncStatus(kind, text) {
+  dom.syncStatus.classList.toggle('is-ready', kind === 'ready');
+  dom.syncStatus.classList.toggle('is-error', kind === 'error');
+  dom.syncStatus.querySelector('span:last-child').textContent = text;
+}
+
+function showNotice(message, isError = false) {
+  dom.notice.hidden = false;
+  dom.noticeText.textContent = message;
+  dom.notice.setAttribute('role', isError ? 'alert' : 'status');
+}
+
+function hideNotice() {
+  dom.notice.hidden = true;
+}
+
+function visibleTasks() {
+  return state.view === 'daily'
+    ? [...state.tasks.daily]
+    : [...state.tasks.weekly, ...state.tasks.monthly];
+}
+
+function checkKey(character, task) {
+  return `${periodBucket(task.group)}|${character.id}|${task.id}`;
+}
+
+function resolveTaskDone(apiComplete, hasLocal, localValue) {
+  return Boolean(apiComplete) || (hasLocal && Boolean(localValue));
+}
+
+function taskState(character, task) {
+  const record = character.content.get(task.id);
+  if (!record || !record.available) return { available: false, done: false, partial: '' };
+  const key = checkKey(character, task);
+  const hasLocal = Object.hasOwn(state.localChecks, key);
+  return {
+    available: true,
+    done: resolveTaskDone(record.complete, hasLocal, state.localChecks[key]),
+    partial: hasLocal ? '' : record.partial,
+    fromApi: Boolean(record.complete),
+    detail: record.detail,
+  };
+}
+
+function getVisibleCharacters(tasks = visibleTasks()) {
+  const query = state.search.trim().toLocaleLowerCase('ko');
+  return state.characters.filter((character) => {
+    const matchesSearch = !query || [character.name, character.job, character.world]
+      .join(' ')
+      .toLocaleLowerCase('ko')
+      .includes(query);
+    if (!matchesSearch) return false;
+
+    const taskStates = tasks.map((task) => ({ task, current: taskState(character, task) }));
+    if (state.filter === 'remaining') {
+      const hasDailyContent = taskStates.some(({ task, current }) =>
+        current.available && taskDisplayGroup(task) === 'daily',
+      );
+      return taskStates.some(({ current }) => current.available && !current.done)
+        || (state.view === 'daily' && !hasDailyContent);
+    }
+    if (state.filter === 'available') {
+      return character.schedulerStatus === 'ready';
+    }
+    return true;
+  });
+}
+
+const TASK_DISPLAY_GROUPS = Object.freeze({
+  'weekly-content': { label: '주간 콘텐츠', order: 10 },
+  guild: { label: '길드 콘텐츠', order: 20 },
+  'weekly-boss': { label: '주간 보스', order: 30 },
+  'monthly-boss': { label: '월간 보스', order: 40 },
+  'monthly-content': { label: '월간 콘텐츠', order: 50 },
+  daily: { label: '일일 콘텐츠', order: 10 },
+  'monster-park': { label: '몬스터 파크', order: 20 },
+});
+
+function isGuildTask(task) {
+  // 길드 콘텐츠는 Nexon scheduler의 content_name 표식을 기준으로 분류한다.
+  // task.id/그룹/체크 키는 건드리지 않아 기존 저장 체크와 호환된다.
+  return task.group === 'weekly'
+    && task.kind === 'content'
+    && /^\s*\[길드\](?:\s|$)/i.test(String(task.label || ''));
+}
+
+// 일일 퀘스트는 API의 list_order_no가 캐릭터마다 다를 수 있어 지역 순서를 고정한다.
+// task.label은 원본을 유지하므로 task.id와 API 완료/등록 상태, 기존 체크 키에는 영향이 없다.
+const DAILY_QUEST_REGION_ORDER = Object.freeze([
+  { name: '여로', aliases: ['소멸의여로', '여로'] },
+  { name: '츄츄', aliases: ['츄츄아일랜드', '츄츄'] },
+  { name: '레헬른', aliases: ['레헬른'] },
+  { name: '아르카나', aliases: ['아르카나'] },
+  { name: '모라스', aliases: ['모라스'] },
+  { name: '에스페라', aliases: ['에스페라'] },
+  { name: '문브릿지', aliases: ['문브릿지'] },
+  { name: '미궁', aliases: ['고통의미궁', '미궁'] },
+  { name: '리멘', aliases: ['리멘'] },
+  { name: '세르니움', aliases: ['세르니움'] },
+  { name: '아르크스', aliases: ['아르크스'] },
+  { name: '오디움', aliases: ['오디움'] },
+  { name: '도원경', aliases: ['도원경'] },
+  { name: '아르테리아', aliases: ['아르테리아'] },
+  { name: '카르시온', aliases: ['카르시온'] },
+  { name: '탈라하트', aliases: ['탈라하트'] },
+  { name: '기어드락', aliases: ['기어드락'] },
+]);
+
+const DAILY_QUEST_UNKNOWN_REGION_RANK = DAILY_QUEST_REGION_ORDER.length;
+
+function normalizeDailyQuestText(value) {
+  return String(value ?? '')
+    .normalize('NFKC')
+    .replace(/\s+/g, '')
+    .toLocaleLowerCase('ko');
+}
+
+function stripDailyQuestPrefix(value) {
+  return String(value ?? '')
+    .replace(/^\s*\[\s*일일\s*퀘스트\s*\]\s*/iu, '')
+    .trim();
+}
+
+function isDailyQuestTask(task) {
+  return task.group === 'daily' && task.kind === 'content';
+}
+
+function dailyQuestRegionRank(task) {
+  if (!isDailyQuestTask(task)) return DAILY_QUEST_UNKNOWN_REGION_RANK;
+  const label = normalizeDailyQuestText(stripDailyQuestPrefix(task.label));
+  const regionIndex = DAILY_QUEST_REGION_ORDER.findIndex(({ aliases }) =>
+    aliases.some((alias) => label.includes(alias)),
+  );
+  return regionIndex === -1 ? DAILY_QUEST_UNKNOWN_REGION_RANK : regionIndex;
+}
+
+function compareTaskOrder(a, b) {
+  if (a.order !== b.order) return a.order - b.order;
+  return taskDisplayLabel(a).localeCompare(taskDisplayLabel(b), 'ko');
+}
+
+function compareDailyTasks(a, b) {
+  if (a.kind !== b.kind) return a.kind === 'content' ? -1 : 1;
+
+  const rankA = dailyQuestRegionRank(a);
+  const rankB = dailyQuestRegionRank(b);
+  if (rankA !== rankB) return rankA - rankB;
+  return compareTaskOrder(a, b);
+}
+
+function compareTasks(a, b) {
+  if (a.group === 'daily' && b.group === 'daily') return compareDailyTasks(a, b);
+  if (a.kind !== b.kind) return a.kind === 'content' ? -1 : 1;
+  return compareTaskOrder(a, b);
+}
+
+function isMonsterParkTask(task) {
+  return task.group === 'daily'
+    && task.kind === 'content'
+    && String(task.label || '').replace(/\s+/g, '').includes('몬스터파크');
+}
+
+function taskDisplayGroup(task) {
+  if (task.group === 'daily') return isMonsterParkTask(task) ? 'monster-park' : 'daily';
+  if (task.kind === 'boss') {
+    return task.group === 'monthly' ? 'monthly-boss' : 'weekly-boss';
+  }
+  if (task.group === 'weekly') return isGuildTask(task) ? 'guild' : 'weekly-content';
+  return 'monthly-content';
+}
+
+function taskDisplayLabel(task) {
+  if (isGuildTask(task)) return String(task.label || '').replace(/^\s*\[길드\]\s*/i, '');
+  if (isDailyQuestTask(task)) return stripDailyQuestPrefix(task.label);
+  return task.label;
+}
+
+function recordNowCount(record) {
+  const normalized = normalizeNowCount(record?.nowCount);
+  return normalized === null ? normalizeNowCount(record?.now_count) : normalized;
+}
+
+function profileGuildScoreStats(character) {
+  if (!character?.content || typeof character.content.values !== 'function') return '';
+
+  const stats = PROFILE_GUILD_SCORE_TASKS.map((profileTask) => {
+    const record = [...character.content.values()].find((candidate) => {
+      const task = candidate?.task || candidate;
+      const matched = getProfileGuildScoreTask({
+        content_name: task?.content_name ?? task?.label,
+      });
+      return matched?.contentName === profileTask.contentName;
+    });
+    if (!record) return '';
+    const count = recordNowCount(record);
+    if (count === null) return '';
+    const formatted = profileTask.maxCount
+      ? `${count.toLocaleString('ko-KR')}/${profileTask.maxCount}`
+      : `${count.toLocaleString('ko-KR')}점`;
+    return `<dt>${escapeHtml(profileTask.label)}</dt><dd>${escapeHtml(formatted)}</dd>`;
+  }).filter(Boolean).join('');
+
+  return stats ? `<dl class="character-guild-stats" aria-label="길드 점수">${stats}</dl>` : '';
+}
+
+function characterProfile(character, showGuildScores = true) {
+  const avatar = character.image
+    ? `<span class="character-avatar"><img src="${escapeHtml(character.image)}" alt="" loading="lazy" width="120" height="120"><span class="character-avatar__fallback" hidden>${escapeHtml(character.name.slice(0, 1))}</span></span>`
+    : `<span class="character-avatar"><span class="character-avatar__fallback">${escapeHtml(character.name.slice(0, 1))}</span></span>`;
+  const level = character.level > 0 ? `Lv.${character.level}` : '레벨 정보 없음';
+  const world = character.world ? ` · ${escapeHtml(character.world)}` : '';
+  return `
+    <div class="character-profile">
+      ${avatar}
+      <div class="character-copy">
+        <strong class="character-name">${escapeHtml(character.name)}</strong>
+        <span class="character-meta">${escapeHtml(level)} · ${escapeHtml(character.job)}${world}</span>
+        ${showGuildScores ? profileGuildScoreStats(character) : ''}
+      </div>
+    </div>`;
+}
+
+function taskControl(character, task, compact = false) {
+  const current = taskState(character, task);
+  if (!current.available) {
+    const isUnavailable = character.schedulerStatus !== 'ready';
+    const label = isUnavailable ? '정보 없음' : '등록되지 않은 콘텐츠';
+    return `<span class="${isUnavailable ? 'task-unavailable' : 'task-na'}" title="${label}" aria-label="${label}">${isUnavailable ? '!' : '—'}</span>`;
+  }
+
+  const nextLabel = current.fromApi ? 'API에서 완료 확인' : (current.done ? '미완료로 표시' : '완료로 표시');
+  const detail = current.detail ? ` · ${current.detail}` : '';
+  const displayLabel = taskDisplayLabel(task);
+  const classes = [
+    'task-toggle',
+    current.done ? 'is-done' : '',
+    current.fromApi ? 'is-api' : '',
+    !current.done && current.partial ? 'is-partial' : '',
+  ].filter(Boolean).join(' ');
+  const contents = current.done ? CHECK_ICON : (current.partial || '<span aria-hidden="true"></span>');
+  return `<button class="${classes}" type="button"
+    data-character-id="${escapeHtml(character.id)}"
+    data-task-id="${escapeHtml(task.id)}"
+    aria-pressed="${current.done}"
+    aria-disabled="${current.fromApi}"
+    aria-label="${escapeHtml(character.name)} ${escapeHtml(displayLabel)} ${nextLabel}"
+    title="${current.fromApi ? 'Nexon API 완료 상태 · ' : ''}${escapeHtml(displayLabel)}${escapeHtml(detail)} · ${escapeHtml(nextLabel)}">${contents}${compact ? '' : ''}</button>`;
+}
+
+function emptyTaskMessage(character, hasAvailableTasks) {
+  if (state.filter === 'remaining' && hasAvailableTasks) {
+    return '남은 할 일이 없습니다.';
+  }
+  return character.schedulerStatus === 'ready'
+    ? '표시할 할 일이 없습니다. 오늘 게임에 접속해 스케줄러 정보를 갱신해야 할 수도 있어요.'
+    : '최근 콘텐츠 정보가 없습니다. 오늘 게임에 한 번 접속한 뒤 다시 확인해 보세요.';
+}
+
+function renderTaskBoard(tasks, characters) {
+  dom.taskBoard.innerHTML = characters.map((character) => {
+    const availableTasks = tasks.filter((task) => taskState(character, task).available);
+    const hasDailyContent = availableTasks.some((task) => taskDisplayGroup(task) === 'daily');
+    const characterTasks = availableTasks.filter((task) => {
+      const current = taskState(character, task);
+      return state.filter !== 'remaining' || !current.done;
+    });
+    const groups = [...new Set(characterTasks.map(taskDisplayGroup))]
+      .sort((a, b) => (TASK_DISPLAY_GROUPS[a]?.order || 999) - (TASK_DISPLAY_GROUPS[b]?.order || 999));
+    const grouped = groups.map((group) => {
+      const groupTasks = characterTasks.filter((task) => taskDisplayGroup(task) === group);
+      const controls = groupTasks.map((task) => `
+        <div class="character-task">
+          ${taskControl(character, task, true)}
+          <span class="character-task__label">${escapeHtml(taskDisplayLabel(task))}</span>
+        </div>`).join('');
+      const groupInfo = TASK_DISPLAY_GROUPS[group] || { label: group };
+      return `<section class="character-task-group" data-group="${group}" aria-label="${escapeHtml(groupInfo.label)}">
+        <h3>${escapeHtml(groupInfo.label)} <span>${groupTasks.length}</span></h3>
+        <div class="character-tasks">${controls}</div>
+      </section>`;
+    }).join('');
+    const missingDailyContent = state.view === 'daily' && !hasDailyContent
+      ? '<p class="character-task-card__empty">표시할 할 일일 콘텐츠가 없어요. 오늘 해당 캐릭터에 접속해 스케줄러 정보를 갱신해야 할 수도 있어요.</p>'
+      : '';
+    const noTasks = groups.length === 0 && !missingDailyContent
+      ? `<p class="character-task-card__empty">${emptyTaskMessage(character, availableTasks.length > 0)}</p>`
+      : '';
+    return `<article class="character-task-card">
+      <header class="character-task-card__profile">${characterProfile(character, state.view === 'weekly')}</header>
+      <div class="character-task-card__body">${missingDailyContent}${grouped}${noTasks}</div>
+    </article>`;
+  }).join('');
+}
+
+function attachImageFallback(image) {
+  image.addEventListener('error', () => {
+    image.hidden = true;
+    const fallback = image.nextElementSibling;
+    if (fallback) fallback.hidden = false;
+  }, { once: true });
+}
+
+function attachImageFallbacks(root = document) {
+  root.querySelectorAll('.character-avatar img').forEach(attachImageFallback);
+}
+
+function updateCharacterPickerButton() {
+  const selected = state.selectedCharacterIds?.size || 0;
+  const total = state.allCharacters.length;
+  dom.characterPickerCount.textContent = `${selected}/${total || '—'}`;
+  dom.characterPickerButton.disabled = state.loading || state.selectionApplying || total === 0;
+  dom.characterPickerButton.setAttribute('aria-label', `캐릭터 선택, ${total}명 중 ${selected}명 선택됨`);
+}
+
+function pickerCharacterAvatar(character) {
+  return character.image
+    ? `<span class="character-avatar"><img src="${escapeHtml(character.image)}" alt="" loading="lazy" width="120" height="120"><span class="character-avatar__fallback" hidden>${escapeHtml(character.name.slice(0, 1))}</span></span>`
+    : `<span class="character-avatar"><span class="character-avatar__fallback">${escapeHtml(character.name.slice(0, 1))}</span></span>`;
+}
+
+function pickerCharacterRow(character, index) {
+  const checked = state.selectionDraft.has(character.id);
+  const level = character.level > 0 ? `Lv.${character.level}` : '레벨 정보 없음';
+  const world = character.world ? ` · ${escapeHtml(character.world)}` : '';
+  return `
+    <label class="character-picker-item${checked ? ' is-selected' : ''}" for="characterPickerItem${index}" data-character-id="${escapeHtml(character.id)}">
+      <input id="characterPickerItem${index}" type="checkbox" data-character-id="${escapeHtml(character.id)}" ${checked ? 'checked' : ''} ${state.selectionApplying ? 'disabled' : ''}>
+      ${pickerCharacterAvatar(character)}
+      <span class="character-copy">
+        <strong class="character-name">${escapeHtml(character.name)}</strong>
+        <span class="character-meta">${escapeHtml(level)} · ${escapeHtml(character.job)}${world}</span>
+      </span>
+    </label>`;
+}
+
+function disconnectCharacterPickerPreview() {
+  characterPickerPreviewGeneration += 1;
+  characterPickerObserver?.disconnect();
+  characterPickerObserver = null;
+}
+
+function findPickerCharacterRow(characterId) {
+  return [...dom.characterPickerList.querySelectorAll('.character-picker-item[data-character-id]')]
+    .find((row) => row.dataset.characterId === characterId);
+}
+
+function updatePickerCharacterAvatar(character) {
+  const row = findPickerCharacterRow(character.id);
+  const currentAvatar = row?.querySelector('.character-avatar');
+  if (!currentAvatar) return false;
+  currentAvatar.outerHTML = pickerCharacterAvatar(character);
+  const image = row.querySelector('.character-avatar img');
+  if (image) attachImageFallback(image);
+  return true;
+}
+
+async function loadPickerCharacterPreviews(characters) {
+  if (state.selectionApplying || characters.length === 0) return;
+  await mapWithConcurrency(characters, BASIC_INFO_CONCURRENCY, async (character) => {
+    await ensureCharacterBasic(character);
+    if (!dom.characterPickerDialog.open || state.selectionApplying) return;
+    updatePickerCharacterAvatar(character);
+  });
+}
+
+function setupCharacterPickerPreview(characters) {
+  disconnectCharacterPickerPreview();
+  const generation = characterPickerPreviewGeneration;
+  queueMicrotask(() => {
+    if (generation !== characterPickerPreviewGeneration
+      || state.selectionApplying
+      || !dom.characterPickerDialog.open) return;
+
+    const rows = [...dom.characterPickerList.querySelectorAll('.character-picker-item[data-character-id]')];
+    const byId = new Map(characters.map((character) => [character.id, character]));
+    if (typeof IntersectionObserver !== 'function') {
+      const fallbackCharacters = rows.slice(0, BASIC_INFO_CONCURRENCY)
+        .map((row) => byId.get(row.dataset.characterId))
+        .filter(Boolean);
+      void loadPickerCharacterPreviews(fallbackCharacters);
+      return;
+    }
+
+    characterPickerObserver = new IntersectionObserver((entries, observer) => {
+      if (state.selectionApplying) return;
+      const visibleCharacters = [];
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        const character = byId.get(entry.target.dataset.characterId);
+        if (character) visibleCharacters.push(character);
+      });
+      void loadPickerCharacterPreviews(visibleCharacters);
+    }, {
+      root: dom.characterPickerList,
+      rootMargin: '80px 0px',
+      threshold: 0.01,
+    });
+    rows.forEach((row) => characterPickerObserver.observe(row));
+  });
+}
+
+function renderCharacterPicker() {
+  disconnectCharacterPickerPreview();
+  const query = state.selectionSearch.trim().toLocaleLowerCase('ko');
+  const characters = state.allCharacters.filter((character) => !query || [character.name, character.job, character.world]
+    .join(' ')
+    .toLocaleLowerCase('ko')
+    .includes(query));
+  dom.characterPickerList.innerHTML = characters.map(pickerCharacterRow).join('');
+  dom.characterPickerList.hidden = characters.length === 0;
+  dom.characterPickerEmpty.hidden = characters.length > 0;
+  updateCharacterPickerDraftStatus();
+  attachImageFallbacks(dom.characterPickerList);
+  setupCharacterPickerPreview(characters);
+}
+
+function updateCharacterPickerDraftStatus() {
+  dom.characterPickerDraftCount.textContent = `${state.selectionDraft.size}명 선택`;
+  dom.characterPickerError.textContent = state.selectionDraft.size === 0 ? '최소 1명을 선택해 주세요.' : '';
+  dom.applyCharacterSelection.disabled = state.selectionDraft.size === 0 || state.selectionApplying;
+  dom.selectAllCharacters.disabled = state.selectionApplying || state.selectionDraft.size === state.allCharacters.length;
+  dom.clearSelectedCharacters.disabled = state.selectionApplying || state.selectionDraft.size === 0;
+}
+
+function setCharacterPickerRequired(required) {
+  state.selectionRequired = required;
+  dom.characterPickerDialog.dataset.required = String(required);
+  dom.characterPickerTitle.textContent = '조회할 캐릭터 선택';
+  dom.characterPickerClose.hidden = required;
+  dom.cancelCharacterSelection.hidden = required;
+  dom.applyCharacterSelection.textContent = required ? '선택하고 불러오기' : '선택 적용';
+}
+
+function openCharacterPicker({ required = false } = {}) {
+  if ((!required && state.loading) || state.allCharacters.length === 0) return;
+  setCharacterPickerRequired(required);
+  state.selectionDraft = required ? new Set() : new Set(state.selectedCharacterIds || []);
+  state.selectionSearch = '';
+  dom.characterPickerSearch.value = '';
+  dom.characterPickerError.textContent = '';
+  renderCharacterPicker();
+  dom.characterPickerDialog.showModal();
+  dom.characterPickerSearch.focus();
+}
+
+function setCharacterPickerApplying(isApplying) {
+  if (isApplying) disconnectCharacterPickerPreview();
+  state.selectionApplying = isApplying;
+  dom.characterPickerList.setAttribute('aria-busy', String(isApplying));
+  dom.characterPickerSearch.disabled = isApplying;
+  dom.characterPickerClose.disabled = isApplying;
+  dom.cancelCharacterSelection.disabled = isApplying;
+  dom.applyCharacterSelection.classList.toggle('is-loading', isApplying);
+  dom.applyCharacterSelection.setAttribute('aria-busy', String(isApplying));
+  dom.applyCharacterSelection.textContent = isApplying
+    ? '캐릭터 불러오는 중'
+    : (state.selectionRequired ? '선택하고 불러오기' : '선택 적용');
+  updateCharacterPickerButton();
+  renderCharacterPicker();
+}
+
+async function applyCharacterSelection() {
+  if (state.selectionDraft.size === 0 || state.selectionApplying) return;
+  setCharacterPickerApplying(true);
+  dom.characterPickerError.textContent = '';
+
+  state.selectedCharacterIds = new Set(state.selectionDraft);
+  saveSelectedCharacterIds();
+  syncSelectedCharacters();
+  const basicTargets = charactersNeedingBasic(state.characters, true);
+  dom.characterPickerDraftCount.textContent = basicTargets.length > 0
+    ? `캐릭터 정보 0/${basicTargets.length}`
+    : `${state.selectionDraft.size}명 선택`;
+  await loadCharacterBasics(basicTargets, { retryFailures: true, progress: (current, total) => {
+    dom.characterPickerDraftCount.textContent = `캐릭터 정보 ${current}/${total}`;
+  }});
+
+  const notLoaded = state.characters.filter((character) => character.schedulerStatus === 'idle');
+  dom.characterPickerDraftCount.textContent = notLoaded.length > 0
+    ? `캐릭터 스케줄 0/${notLoaded.length}`
+    : `${state.selectionDraft.size}명 선택`;
+
+  await loadCharacterSchedulers(notLoaded, { progress: (current, total) => {
+    dom.characterPickerDraftCount.textContent = total > 0
+      ? `캐릭터 스케줄 ${current}/${total}`
+      : `${state.selectionDraft.size}명 선택`;
+  }});
+
+  buildTaskRegistry();
+  state.loading = false;
+  setCharacterPickerRequired(false);
+  setCharacterPickerApplying(false);
+  if (state.schedulerErrors > 0) {
+    showNotice(`${state.schedulerErrors}개 캐릭터는 API 상태를 불러오지 못했습니다.`, true);
+    setSyncStatus('error', `${state.schedulerErrors}개 오류`);
+  } else if (state.schedulerUnavailable > 0) {
+    showNotice(`${state.schedulerUnavailable}개 캐릭터는 최근 접속 기록이 없어 콘텐츠 상태를 제공하지 않습니다.`);
+    setSyncStatus('ready', '동기화 완료');
+  } else {
+    hideNotice();
+    setSyncStatus('ready', '동기화 완료');
+  }
+  render();
+  dom.characterPickerDialog.close('applied');
+}
+
+function render() {
+  updateClock();
+  updateCharacterPickerButton();
+  dom.tabs.forEach((tab) => {
+    const active = tab.dataset.view === state.view;
+    tab.classList.toggle('is-active', active);
+    tab.setAttribute('aria-pressed', String(active));
+  });
+
+  const isDaily = state.view === 'daily';
+  dom.pageTitle.textContent = isDaily ? '오늘 할 일 모아보기' : '주간·월간 모아보기';
+  dom.boardTitle.textContent = isDaily ? '캐릭터별 일일 콘텐츠' : '캐릭터별 주간·월간 콘텐츠';
+
+  if (state.loading) {
+    setLoading(true);
+    return;
+  }
+
+  const tasks = visibleTasks();
+  const characters = getVisibleCharacters(tasks);
+  dom.loadingState.hidden = true;
+  const empty = characters.length === 0;
+  dom.emptyState.hidden = !empty;
+  dom.taskBoard.hidden = empty;
+  dom.resetLocalButton.disabled = tasks.length === 0;
+
+  if (!empty) {
+    renderTaskBoard(tasks, characters);
+    attachImageFallbacks();
+  }
+
+  if (tasks.length === 0 && state.characters.length > 0) {
+    showNotice(isDaily
+      ? 'Nexon 스케줄러에 등록된 일일 콘텐츠가 없습니다. 게임 또는 공식 스케줄러에서 콘텐츠를 등록해 주세요. 오늘 캐릭터로 한 번 접속하지 않았다면 스케줄러 정보가 아직 조회되지 않을 수도 있어요.'
+      : 'Nexon 스케줄러에서 주간·월간 콘텐츠 정보를 찾지 못했습니다.');
+  }
+}
+
+function toggleTask(characterId, taskId) {
+  const character = state.characters.find((item) => item.id === characterId);
+  const task = visibleTasks().find((item) => item.id === taskId);
+  if (!character || !task) return;
+  const current = taskState(character, task);
+  if (!current.available || current.fromApi) return;
+  state.localChecks[checkKey(character, task)] = !current.done;
+  saveChecks();
+  render();
+}
+
+function resetVisibleChecks() {
+  const prefixes = state.view === 'daily'
+    ? [`${periodBucket('daily')}|`]
+    : [`${periodBucket('weekly')}|`, `${periodBucket('monthly')}|`];
+  for (const key of Object.keys(state.localChecks)) {
+    if (prefixes.some((prefix) => key.startsWith(prefix))) delete state.localChecks[key];
+  }
+  saveChecks();
+  render();
+}
+
+function handleTaskClick(event) {
+  const button = event.target.closest('.task-toggle')
+    || event.target.closest('.character-task')?.querySelector('.task-toggle');
+  if (!button) return;
+  toggleTask(button.dataset.characterId, button.dataset.taskId);
+}
+
+dom.tabs.forEach((tab) => tab.addEventListener('click', () => {
+  state.view = tab.dataset.view;
+  history.replaceState(null, '', `#${state.view}`);
+  render();
+}));
+
+dom.filterChips.forEach((chip) => chip.addEventListener('click', () => {
+  state.filter = chip.dataset.filter;
+  dom.filterChips.forEach((item) => {
+    const active = item === chip;
+    item.classList.toggle('is-active', active);
+    item.setAttribute('aria-pressed', String(active));
+  });
+  render();
+}));
+
+dom.characterSearch.addEventListener('input', (event) => {
+  state.search = event.target.value;
+  render();
+});
+
+dom.characterPickerButton.addEventListener('click', openCharacterPicker);
+dom.characterPickerClose.addEventListener('click', () => {
+  if (!state.selectionRequired) dom.characterPickerDialog.close('cancel');
+});
+dom.cancelCharacterSelection.addEventListener('click', () => {
+  if (!state.selectionRequired) dom.characterPickerDialog.close('cancel');
+});
+dom.characterPickerSearch.addEventListener('input', (event) => {
+  state.selectionSearch = event.target.value;
+  renderCharacterPicker();
+});
+dom.characterPickerList.addEventListener('change', (event) => {
+  const checkbox = event.target.closest('input[data-character-id]');
+  if (!checkbox || state.selectionApplying) return;
+  if (checkbox.checked) state.selectionDraft.add(checkbox.dataset.characterId);
+  else state.selectionDraft.delete(checkbox.dataset.characterId);
+  checkbox.closest('.character-picker-item')?.classList.toggle('is-selected', checkbox.checked);
+  updateCharacterPickerDraftStatus();
+});
+dom.selectAllCharacters.addEventListener('click', () => {
+  state.selectionDraft = new Set(state.allCharacters.map((character) => character.id));
+  renderCharacterPicker();
+});
+dom.clearSelectedCharacters.addEventListener('click', () => {
+  state.selectionDraft.clear();
+  renderCharacterPicker();
+});
+dom.applyCharacterSelection.addEventListener('click', applyCharacterSelection);
+dom.characterPickerDialog.addEventListener('cancel', (event) => {
+  if (state.selectionApplying || state.selectionRequired) event.preventDefault();
+});
+dom.characterPickerDialog.addEventListener('close', () => {
+  disconnectCharacterPickerPreview();
+  if (state.selectionRequired) {
+    queueMicrotask(() => {
+      if (!dom.characterPickerDialog.open) dom.characterPickerDialog.showModal();
+    });
+    return;
+  }
+  state.selectionDraft = new Set(state.selectedCharacterIds || []);
+  state.selectionSearch = '';
+});
+
+dom.taskBoard.addEventListener('click', handleTaskClick);
+dom.refreshButton.addEventListener('click', loadDashboard);
+dom.apiKeySettingsButton.addEventListener('click', () => showApiKeyDialog(false));
+dom.apiKeyDialogClose.addEventListener('click', () => dom.apiKeyDialog.close('cancel'));
+dom.apiKeyDialog.addEventListener('cancel', (event) => {
+  if (dom.apiKeyDialog.dataset.required === 'true') event.preventDefault();
+});
+dom.apiKeyDialog.addEventListener('close', () => {
+  dom.apiKeyInput.value = '';
+  dom.apiKeyInput.type = 'password';
+  dom.toggleApiKeyVisibility.textContent = '보기';
+  dom.toggleApiKeyVisibility.setAttribute('aria-pressed', 'false');
+  dom.apiKeyDialogStatus.textContent = '';
+});
+dom.toggleApiKeyVisibility.addEventListener('click', () => {
+  const visible = dom.apiKeyInput.type === 'text';
+  dom.apiKeyInput.type = visible ? 'password' : 'text';
+  dom.toggleApiKeyVisibility.textContent = visible ? '보기' : '숨기기';
+  dom.toggleApiKeyVisibility.setAttribute('aria-pressed', String(!visible));
+  dom.apiKeyInput.focus();
+});
+dom.apiKeyForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const apiKey = dom.apiKeyInput.value.trim();
+  if (!apiKey) {
+    dom.apiKeyDialogStatus.textContent = 'API 키를 입력해 주세요.';
+    dom.apiKeyInput.focus();
+    return;
+  }
+  const previousApiKey = standaloneApiKey;
+  const isNewApiKey = apiKey !== previousApiKey;
+  saveStandaloneApiKey(apiKey);
+  if (isNewApiKey) {
+    removeSelectedCharacterIds();
+    state.selectedCharacterIds = null;
+  }
+  dom.apiKeyInput.value = '';
+  dom.apiKeyDialog.close('saved');
+  loadDashboard({ forceSelection: isNewApiKey });
+});
+dom.deleteApiKeyButton.addEventListener('click', () => {
+  removeStandaloneApiKey();
+  setSyncStatus('error', 'API 키 필요');
+  showApiKeyDialog(true, '저장된 API 키를 삭제했습니다. 새 키를 입력해 주세요.');
+});
+dom.dismissNotice.addEventListener('click', hideNotice);
+dom.resetLocalButton.addEventListener('click', () => dom.resetDialog.showModal());
+dom.resetDialog.addEventListener('close', () => {
+  if (dom.resetDialog.returnValue === 'confirm') resetVisibleChecks();
+});
+
+updateClock();
+setInterval(updateClock, 30_000);
+if (IS_STANDALONE) {
+  dom.apiKeySettingsButton.hidden = false;
+  standaloneApiKey = readStandaloneApiKey();
+  if (standaloneApiKey) {
+    loadDashboard();
+  } else {
+    state.loading = false;
+    setLoading(false);
+    setSyncStatus('error', 'API 키 필요');
+    dom.refreshButton.disabled = true;
+    showApiKeyDialog(true, apiKeyStorageWarning);
+  }
+} else {
+  loadDashboard();
+}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">내용으로 바로가기</a>
+
+    <header class="topbar">
+      <div class="topbar__inner">
+        <nav class="tabs" aria-label="콘텐츠 보기">
+          <button class="tab is-active" type="button" data-view="weekly" aria-pressed="true">주간 숙제</button>
+          <button class="tab" type="button" data-view="daily" aria-pressed="false">스케줄러</button>
+        </nav>
+
+        <div class="sync-area">
+          <span class="sync-status" id="syncStatus" aria-live="polite">
+            <span class="sync-status__dot" aria-hidden="true"></span>
+            <span>불러오는 중</span>
+          </span>
+          <button class="icon-button" id="apiKeySettingsButton" type="button" aria-label="API 키 설정" title="API 키 설정" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="3.2"/><path d="M11.2 12H21M17 12v3M14 12v2"/></svg>
+          </button>
+          <button class="icon-button" id="refreshButton" type="button" aria-label="데이터 새로고침" title="데이터 새로고침">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 8.5V4.8l-1.65 1.65A7.5 7.5 0 1 0 19.5 13"/><path d="M19 4.8h-3.7"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="shell">
+      <section class="workbench-head" aria-labelledby="pageTitle">
+        <div class="workbench-head__title">
+          <h1 id="pageTitle">주간·월간 모아보기</h1>
+        </div>
+        <div class="reset-panel" aria-label="다음 초기화">
+          <span id="resetLabel">주간 초기화까지</span>
+          <strong id="resetCountdown">계산 중</strong>
+        </div>
+      </section>
+
+      <section class="control-row" aria-label="목록 도구">
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15.2 15.2 4.3 4.3"/></svg>
+          <span class="visually-hidden">캐릭터 검색</span>
+          <input id="characterSearch" type="search" placeholder="캐릭터 검색" autocomplete="off">
+        </label>
+        <div class="filter-chips" aria-label="표시 필터">
+          <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">전체</button>
+          <button class="chip" type="button" data-filter="remaining" aria-pressed="false">미완료만</button>
+          <button class="chip" type="button" data-filter="available" aria-pressed="false">API 정보 있음</button>
+        </div>
+        <button class="quiet-button character-picker-button" id="characterPickerButton" type="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.8 18.5c.6-3.3 2.3-5 5.2-5s4.6 1.7 5.2 5M16.2 8.5h4M18.2 6.5v4"/></svg>
+          <span>캐릭터 선택</span>
+          <strong id="characterPickerCount">0/—</strong>
+        </button>
+        <button class="quiet-button" id="resetLocalButton" type="button">이 화면 체크 초기화</button>
+      </section>
+
+      <div class="notice" id="notice" role="status" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 10v5M12 7.5v.2"/></svg>
+        <p id="noticeText"></p>
+        <button type="button" id="dismissNotice" aria-label="안내 닫기">닫기</button>
+      </div>
+
+      <section class="board" aria-labelledby="boardTitle">
+        <div class="board__topline">
+          <div>
+            <h2 id="boardTitle">캐릭터별 콘텐츠</h2>
+          </div>
+          <div class="legend" aria-label="상태 범례">
+            <span><i class="legend__swatch is-done"></i>완료</span>
+            <span><i class="legend__swatch is-open"></i>미완료</span>
+          </div>
+        </div>
+
+        <div class="loading-state" id="loadingState" aria-live="polite">
+          <span class="loading-state__leaf" aria-hidden="true"></span>
+          <strong>캐릭터 정보를 모으고 있어요</strong>
+          <p id="loadingDetail">Nexon Open API에서 캐릭터를 불러오는 중입니다.</p>
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 24h36v27H14z"/><path d="M21 24v-6h22v6M24 36h16M28 43h8"/></svg>
+          <h3>표시할 캐릭터가 없어요</h3>
+          <p>검색어나 필터를 바꾸거나 데이터를 새로고침해 보세요.</p>
+        </div>
+
+        <div class="task-board" id="taskBoard" aria-label="캐릭터별 할 일 목록" hidden></div>
+      </section>
+    </main>
+
+    <dialog class="confirm-dialog" id="resetDialog" aria-labelledby="resetDialogTitle">
+      <form method="dialog">
+        <div class="confirm-dialog__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4.8h6V7M8 10v7M12 10v7M16 10v7M7 7l.7 13h8.6L17 7"/></svg>
+        </div>
+        <h2 id="resetDialogTitle">이 화면의 체크를 지울까요?</h2>
+        <p>현재 탭에서 직접 체크한 기록만 초기화됩니다. API 완료 정보는 지워지지 않아요.</p>
+        <div class="confirm-dialog__actions">
+          <button class="quiet-button" value="cancel">취소</button>
+          <button class="danger-button" value="confirm">초기화</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="api-key-dialog" id="apiKeyDialog" aria-labelledby="apiKeyDialogTitle" aria-describedby="apiKeyDialogDescription">
+      <form id="apiKeyForm" novalidate>
+        <div class="api-key-dialog__heading">
+          <div>
+            <h2 id="apiKeyDialogTitle">Nexon API 키 입력</h2>
+            <p id="apiKeyDialogDescription">내 캐릭터를 불러올 API 키를 입력해 주세요. 키는 이 브라우저에만 저장됩니다.</p>
+          </div>
+          <button class="icon-button api-key-dialog__close" id="apiKeyDialogClose" type="button" aria-label="API 키 설정 닫기" title="닫기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+          </button>
+        </div>
+
+        <a class="api-key-portal-link" href="https://openapi.nexon.com/my-application/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+          <span>Nexon에서 API 키 발급·복사하기</span>
+        </a>
+
+        <label class="api-key-field" for="apiKeyInput">
+          <span>API 키</span>
+          <span class="api-key-field__input">
+            <input id="apiKeyInput" type="password" autocomplete="off" spellcheck="false" required placeholder="Nexon Open API 키를 붙여넣으세요">
+            <button id="toggleApiKeyVisibility" type="button" aria-pressed="false">보기</button>
+          </span>
+        </label>
+        <p class="api-key-dialog__status" id="apiKeyDialogStatus" role="alert" aria-live="polite"></p>
+
+        <div class="api-key-dialog__actions">
+          <button class="danger-button" id="deleteApiKeyButton" type="button">저장된 키 삭제</button>
+          <button class="primary-button" type="submit">저장하고 불러오기</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="character-picker-dialog" id="characterPickerDialog" aria-labelledby="characterPickerTitle">
+      <div class="character-picker-dialog__layout">
+        <header class="character-picker-dialog__header">
+          <h2 id="characterPickerTitle">조회할 캐릭터 선택</h2>
+          <button class="icon-button character-picker-dialog__close" id="characterPickerClose" type="button" aria-label="선택창 닫기" title="닫기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+          </button>
+        </header>
+
+        <div class="character-picker-dialog__tools">
+          <label class="search-field character-picker-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15.2 15.2 4.3 4.3"/></svg>
+            <span class="visually-hidden">선택창 캐릭터 검색</span>
+            <input id="characterPickerSearch" type="search" placeholder="닉네임, 직업, 월드 검색" autocomplete="off">
+          </label>
+          <div class="character-picker-dialog__bulk" aria-label="캐릭터 일괄 선택">
+            <button class="quiet-button" id="selectAllCharacters" type="button">모두 선택</button>
+            <button class="quiet-button" id="clearSelectedCharacters" type="button">선택 지우기</button>
+          </div>
+        </div>
+
+        <div class="character-picker-dialog__status" aria-live="polite">
+          <strong id="characterPickerDraftCount">0명 선택</strong>
+          <span id="characterPickerError"></span>
+        </div>
+
+        <div class="character-picker-list" id="characterPickerList" role="group" aria-label="캐릭터 목록"></div>
+        <div class="character-picker-empty" id="characterPickerEmpty" hidden>
+          <strong>검색 결과가 없어요</strong>
+          <p>닉네임이나 직업 검색어를 바꿔 보세요.</p>
+        </div>
+
+        <footer class="character-picker-dialog__actions">
+          <button class="quiet-button" id="cancelCharacterSelection" type="button">취소</button>
+          <button class="primary-button" id="applyCharacterSelection" type="button">선택 적용</button>
+        </footer>
+      </div>
+    </dialog>
+  </body>
+</html>
