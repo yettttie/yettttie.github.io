@@ -1,1 +1,9 @@
 unionsolver/solver-worker.local.js
+
+node_modules/
+site-source/docs/.vitepress/cache/
+site-source/docs/.vitepress/dist/
+.qa/
+old/unionsolver/solver-worker.local.js
+
+.hallmark/

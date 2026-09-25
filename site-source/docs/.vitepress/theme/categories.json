@@ -1,0 +1,37 @@
+[
+  {
+    "id": "basic",
+    "label": "기본 사용과 등록",
+    "description": "봇 상태, 도움말과 내 캐릭터 등록"
+  },
+  {
+    "id": "character",
+    "label": "캐릭터 관련 명령어",
+    "description": "캐릭터 정보, 경험치·무릉 기록, 코디와 길드"
+  },
+  {
+    "id": "growth",
+    "label": "경험치 · 성장",
+    "description": "필요 경험치, 성장 재료와 비용 계산"
+  },
+  {
+    "id": "calculator",
+    "label": "게임 관련 계산기",
+    "description": "장비 옵션, 강화 수치와 전투 효율 계산"
+  },
+  {
+    "id": "maple",
+    "label": "메이플 소식 · 정보",
+    "description": "공지, 이벤트와 게임 정보"
+  },
+  {
+    "id": "fun",
+    "label": "미니게임 · 놀거리",
+    "description": "퀴즈, 미니게임과 함께 노는 기능"
+  },
+  {
+    "id": "utility",
+    "label": "편의 기능",
+    "description": "날씨, 추천과 간단한 도구"
+  }
+]

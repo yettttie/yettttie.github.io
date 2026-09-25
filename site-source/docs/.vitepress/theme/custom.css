@@ -1,0 +1,169 @@
+:root {
+  --vp-c-brand-1: #147da6;
+  --vp-c-brand-2: #096990;
+  --vp-c-brand-3: #147da6;
+  --vp-c-brand-soft: rgba(72, 179, 227, 0.15);
+  --tk-theme-color: #147da6;
+  --vp-c-bg-alt: #f2f9fd;
+  --vp-c-bg-soft: #eaf5fb;
+  --vp-c-divider: #d9e9f2;
+  --vp-c-gutter: #e3f0f7;
+}
+
+.dark {
+  --vp-c-brand-1: #87d6f5;
+  --vp-c-brand-2: #afe9ff;
+  --vp-c-brand-3: #56bde8;
+  --vp-c-brand-soft: rgba(87, 192, 237, 0.18);
+  --tk-theme-color: #87d6f5;
+  --vp-c-bg: #101c26;
+  --vp-c-bg-alt: #0d1822;
+  --vp-c-bg-soft: #172938;
+  --vp-c-bg-elv: #152430;
+  --vp-c-divider: #294252;
+  --vp-c-gutter: #203746;
+  --vp-button-brand-text: #08334c;
+  --vp-button-brand-hover-text: #08334c;
+}
+
+.VPHome {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(92, 188, 233, 0.1), transparent 28rem),
+    radial-gradient(circle at 88% 20%, rgba(167, 223, 250, 0.16), transparent 24rem);
+}
+
+.tk-home-main {
+  padding-top: 18px;
+}
+
+.tk-banner {
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(25, 92, 126, 0.16);
+  overflow: hidden;
+}
+
+.tk-banner-content__title {
+  letter-spacing: -0.04em;
+}
+
+.tk-home-main__content {
+  gap: 32px;
+}
+
+.tk-home-main__content__post {
+  min-width: 0;
+}
+
+.tk-post-item-list {
+  border-radius: 16px;
+  border: 1px solid var(--vp-c-divider);
+  margin: 12px 0;
+  padding: 18px 20px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tk-post-item-list:hover {
+  border-color: var(--vp-c-brand-2);
+  box-shadow: 0 12px 28px rgba(25, 92, 126, 0.1);
+}
+
+.tk-home-card-my {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 20px;
+}
+
+.VPNavBarTitle .title {
+  font-family: "Inter", var(--vp-font-family-base);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: #87d6f5;
+}
+
+/* Keep the Teek post list inside narrow home layouts. */
+.tk-home-main__content,
+.tk-home-main__content__post,
+.tk-home-main__content__info {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 719px) {
+  .VPHome,
+  .tk-home-main {
+    overflow-x: hidden;
+  }
+
+  .tk-home-main__content {
+    width: 100%;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tk-home-main__content__post,
+  .tk-home-main__content__info {
+    width: 100%;
+  }
+
+  .tk-pagination {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+/* Korean headings should wrap between words, never leave a single syllable. */
+html, body { overflow-x: clip; }
+@media (max-width: 719px) {
+  .tk-banner-content__title {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+    line-height: 1.35;
+    word-break: keep-all;
+    padding-inline: 16px;
+  }
+  .tk-banner-content__desc {
+    font-size: 1rem;
+    line-height: 1.7;
+    word-break: keep-all;
+    padding-inline: 24px;
+  }
+  .VPHome, .tk-home-main { overflow-x: clip; }
+}
+
+/* Expand the desktop search field within the available navigation space. */
+@media (min-width: 960px) {
+  .VPNavBarSearch {
+    min-width: 0;
+  }
+
+  .VPNavBarSearch #local-search {
+    width: 300px;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .VPNavBarSearch .DocSearch-Button {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Let the search field shrink before pushing navigation controls off screen. */
+.VPNavBar .content { min-width: 0; }
+
+/* Command status badges share one palette in navigation, lists and documents. */
+.command-badges { display: inline-flex; flex-wrap: wrap; gap: 5px; vertical-align: middle; }
+.command-badge { display: inline-block; padding: 1px 6px; border: 1px solid var(--badge-border); border-radius: 5px; background: var(--badge-bg); color: var(--badge-text); font-size: 10px; font-weight: 600; line-height: 18px; white-space: nowrap; vertical-align: middle; }
+.command-badge--info { --badge-bg: #e7f5fc; --badge-border: #b8dced; --badge-text: #176589; }
+.command-badge--warning { --badge-bg: #fff4da; --badge-border: #e8cd8e; --badge-text: #85601c; }
+.command-badge--danger { --badge-bg: #fcecee; --badge-border: #edc2c9; --badge-text: #a34254; }
+.command-badge--contact { --badge-bg: #f2edff; --badge-border: #d2c2ef; --badge-text: #70509e; }
+.command-badge--tip { --badge-bg: #e7f5ef; --badge-border: #b6dccc; --badge-text: #28684f; }
+.dark .command-badge--info { --badge-bg: #19394a; --badge-border: #315b72; --badge-text: #9fddfa; }
+.dark .command-badge--warning { --badge-bg: #3d321b; --badge-border: #685735; --badge-text: #ebcf90; }
+.dark .command-badge--danger { --badge-bg: #432831; --badge-border: #724450; --badge-text: #f0bac5; }
+.dark .command-badge--contact { --badge-bg: #30263f; --badge-border: #63517d; --badge-text: #d5bdf5; }
+.dark .command-badge--tip { --badge-bg: #1d3931; --badge-border: #386352; --badge-text: #a6ddc3; }
+.VPSidebarItem .text .command-badge { margin-left: 5px; }
+.finder .command-badges { margin-left: 8px; }
+.doc-command-badges { margin-bottom: 12px; }
+.doc-command-badges:empty { display: none; }

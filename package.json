@@ -1,0 +1,21 @@
+{
+  "name": "yettttie-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/preview.mjs",
+    "preview": "node scripts/preview.mjs",
+    "docs:dev": "vitepress dev site-source/docs --host 127.0.0.1 --port 4318",
+    "build": "vitepress build site-source/docs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4",
+    "vitepress-theme-teek": "1.6.2",
+    "vue": "^3.5.0",
+    "gray-matter": "4.0.3"
+  },
+  "overrides": {
+    "vite": "6.4.3"
+  }
+}

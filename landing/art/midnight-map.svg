@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="282" viewBox="0 0 360 282" fill="none">
+  <title>미드나잇 체이서의 아홉 가구와 방 배치도</title>
+  <desc>피아노, 괘종시계, 옷장, 전신거울, 소파, 오르골, 조각상, 침대, 보석함을 작은 저택의 방에 배치한 그림.</desc>
+  <defs>
+    <g id="room">
+      <rect width="96" height="74" rx="8" fill="#faf2f8" stroke="#76516f" stroke-width="2"/>
+      <path d="M8 17V9h13M75 9h13v8M8 57v8h13M75 65h13v-8" stroke="#e4cfe0" stroke-width="1.5" stroke-linecap="round"/>
+      <ellipse cx="48" cy="61" rx="29" ry="4" fill="#3b2549" fill-opacity=".09"/>
+    </g>
+    <g id="piano" stroke="#563144" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m16 29 31-24 8 7-2 16 6 10H16Z" fill="#693a53"/>
+      <path d="m19 29 27-21 5 5-2 15" stroke="#e6bc76"/>
+      <path d="M20 30v-8" stroke="#d7a660"/>
+      <path d="M10 35h48q7 0 7 7v7H10Z" fill="#955e76"/>
+      <path d="M10 43h45v8H10Z" fill="#fff1d2"/>
+      <path d="M16 43v5m7-5v5m7-5v5m7-5v5m7-5v5m7-5v5"/>
+      <path d="M12 52v9m42-10v10m7-13v11" stroke-width="3"/>
+      <path d="M16 36h31M28 31h8" stroke="#efcc8a"/>
+    </g>
+    <g id="clock" stroke="#61374c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M23 18Q21 4 34 5q13-1 11 13l8 7v35H15V25Z" fill="#79475f"/>
+      <path d="M19 30h30v26H19Z" fill="#9d6a79"/>
+      <circle cx="34" cy="27" r="14" fill="#fae9ba" stroke="#d2a358"/>
+      <path d="M34 18v9l5 3M34 16v2m11 9h-2M34 38v-2m-11-9h2"/>
+      <path d="M34 43v9" stroke="#f4d486"/>
+      <circle cx="34" cy="52" r="3" fill="#f4d486" stroke="#d2a358"/>
+      <path d="M12 60h44v4H12Z" fill="#a27685"/>
+      <circle cx="34" cy="8" r="3" fill="#eac77b"/>
+    </g>
+    <g id="wardrobe" stroke="#986e85" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M14 22q-9 0-7-8 1-5 5-2 2 2-1 4 8 3 13-5 9-10 17 0 5 8 13 5-3-2-1-4 4-3 5 2 2 8-7 8v36H14Z" fill="#f9dce9"/>
+      <path d="M18 24q14-14 29 0v29H18Z" fill="#e9adc9"/>
+      <path d="M32 17v36M22 29v18m21-18v18" stroke="#fff1f5" stroke-width="3"/>
+      <path d="M14 53h37v8H14Z" fill="#f8d9e4"/>
+      <path d="M29 32v8m8-8v8M28 57h9" stroke="#bd9351"/>
+      <path d="M17 61v3m31-3v3"/>
+      <path d="m29 6 3-4 3 4" fill="#f9dce9"/>
+    </g>
+    <g id="mirror" stroke="#a8793f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 56V19Q16 7 33 7t17 12v37q-17 13-34 0Z" fill="#f0ca78"/>
+      <path d="M21 52V20q0-8 12-8t12 8v32q-12 9-24 0Z" fill="#a9a0dc"/>
+      <path d="m23 20 20 21v-9L27 15m-5 26 16 16" stroke="#d9d4f5" stroke-width="4"/>
+      <path d="m33 3 4 6-4 6-4-6Z" fill="#ffe6a2"/>
+      <path d="M18 16q-8-5-4-8 4-2 4 4m30 4q8-5 4-8-4-2-4 4M19 55l-5 8m33-8 5 8"/>
+      <path d="m33 54 4 5-4 5-4-5Z" fill="#e2b65c"/>
+    </g>
+    <g id="sofa" stroke="#8b597e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M9 39V25q0-12 13-12 6-8 12-4 6-4 12 4 13 0 13 12v14Z" fill="#d6a1d4"/>
+      <path d="M12 26q1-10 11-9 11-10 22 0 10-1 11 9" stroke="#efcd82" stroke-width="3"/>
+      <path d="M13 40h42v13H13Z" fill="#bf7bb8"/>
+      <path d="M5 35q0-6 7-6t7 6v11h30V35q0-6 7-6t7 6v18H5Z" fill="#e6b3df"/>
+      <path d="M6 54h56M12 55l-3 6m47-6 3 6" stroke="#c49a52" stroke-width="3"/>
+      <path d="m24 25 2 2-2 2-2-2Zm20 0 2 2-2 2-2-2Z" fill="#aa72a6" stroke="none"/>
+      <path d="m31 9 3-5 3 5" stroke="#c49a52"/>
+    </g>
+    <g id="gramophone" stroke="#9c702c" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M29 22h15q6 0 6 7v10" stroke-width="4"/>
+      <path d="m42 23-10-12-9-4-11 8 1 12 10 6 10-3Z" fill="#edbc4f"/>
+      <path d="M13 15q-10 8 0 12l10-3V13Z" fill="#b98827"/>
+      <path d="m16 11 8 8-8 11M26 12l5 10-6 8" stroke="#ffdd7b"/>
+      <path d="M24 40h33v20H24Z" fill="#d49c38"/>
+      <path d="M21 37h39v5H21Z" fill="#f2c363"/>
+      <ellipse cx="39" cy="36" rx="11" ry="3" fill="#775740"/>
+      <path d="M28 47h24v9H28Z" fill="#f0c363"/>
+      <path d="M58 47h5v7h-4M27 61v3m27-3v3"/>
+      <circle cx="40" cy="51" r="1" fill="#865329"/>
+    </g>
+    <g id="statue" stroke="#6177a1" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+      <path d="m36 32 22-13-8 15-10 7m-5-13 18-16-3 14" fill="#8fa8cd"/>
+      <path d="m32 14 1-9 6 5 4-6 2 10" fill="#f1d180" stroke="#bd9850"/>
+      <circle cx="32" cy="22" r="8" fill="#b4c9e3"/>
+      <path d="m27 29-7 14 9 3 8-11 6 13-7 6H22l-2-6" fill="#a4bbd9"/>
+      <path d="m27 29-8 2-3-7" stroke-width="5"/>
+      <path d="M12 25h15M12 22v6l-7 4V18Z" fill="#efd185" stroke="#b7954d"/>
+      <path d="M16 54h32v9H16Z" fill="#c5d7e8"/>
+      <path d="m21 56 3 3-3 3-3-3Zm11 0 3 3-3 3-3-3Zm11 0 3 3-3 3-3-3Z" fill="#7798c2" stroke="none"/>
+      <circle cx="29" cy="21" r="1" fill="#526387" stroke="none"/>
+    </g>
+    <g id="bed" stroke="#875068" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M7 14h55v5H7Z" fill="#a16880"/>
+      <path d="M10 13V6m49 7V6M27 13V7m16 6V7"/>
+      <path d="M11 19v38M59 19v38" stroke-width="3"/>
+      <path d="M13 19h15q0 16-11 28h-4Zm44 0H43q0 16 10 28h4Z" fill="#fcf0ed" stroke="#dcb4c8"/>
+      <path d="M17 21v15m36-15v15" stroke="#efcfdb"/>
+      <path d="M25 42h30v16H25Z" fill="#b66791"/>
+      <path d="M25 40q3-7 10-6h12q8 0 8 7v6H25Z" fill="#e3a0c2"/>
+      <path d="M32 36h10v5H30Z" fill="#fff0e8"/>
+      <path d="M8 54h51v6H8Z" fill="#a77488"/>
+      <path d="M10 61v3m46-3v3M28 43v15" stroke="#d8b573"/>
+      <path d="m30 11 4-5 4 5" fill="#b78398"/>
+    </g>
+    <g id="jewel-box" stroke="#a76c69" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M10 30q0-14 13-14h29q10 0 10 14v27H10Z" fill="#f6d4c8"/>
+      <path d="M51 17q-9 2-9 14v25h20V30q0-12-11-13Z" fill="#b97f7b"/>
+      <path d="M48 31h9v18h-9Z" fill="#eab6a8"/>
+      <path d="M11 33h31v19H11Z" fill="#ffe8d5"/>
+      <path d="M7 55h57v5H7Z" fill="#bb8580"/>
+      <path d="M16 24h22M15 45h7m12 0h5" stroke="#d8aa65"/>
+      <path d="m28 33-7-5q-6 1-3 7l8 4-7 1q-4 6 2 7l7-6 6 6q7-1 3-7l-7-1 8-4q3-6-3-7Z" fill="#e994d0" stroke="#b2659f" stroke-width="1.2"/>
+      <path d="m28 34 3 4-3 5-3-5Z" fill="#a3d4db" stroke="#8db9bd" stroke-width="1"/>
+      <path d="m24 18 5 5 5-5Z" fill="#97d6df" stroke="#b58c59" stroke-width="1.2"/>
+    </g>
+  </defs>
+  <!-- The pale strips are corridors; each room opens onto them. -->
+  <rect x="14" y="13" width="332" height="259" rx="15" fill="#3d2948" fill-opacity=".12"/>
+  <rect x="14" y="8" width="332" height="259" rx="15" fill="#d6bfdb" stroke="#56394e" stroke-width="2.5"/>
+  <path d="M126 20v235m108-235v235M26 96h308M26 179h308" stroke="#f7e9ef" stroke-width="8"/>
+  <g transform="translate(24 18)"><use href="#room"/><use href="#piano" transform="translate(14 5)"/></g>
+  <g transform="translate(132 18)"><use href="#room"/><use href="#clock" transform="translate(15 4)"/></g>
+  <g transform="translate(240 18)"><use href="#room"/><use href="#wardrobe" transform="translate(15 4)"/></g>
+  <g transform="translate(24 101)"><use href="#room"/><use href="#mirror" transform="translate(15 4)"/></g>
+  <g transform="translate(132 101)"><use href="#room"/><rect x="1" y="1" width="94" height="72" rx="7" fill="#d6edf0"/><ellipse cx="48" cy="62" rx="29" ry="4" fill="#497985" fill-opacity=".15"/><use href="#sofa" transform="translate(14 5)"/></g>
+  <g transform="translate(240 101)"><use href="#room"/><use href="#gramophone" transform="translate(14 4)"/></g>
+  <g transform="translate(24 184)"><use href="#room"/><use href="#statue" transform="translate(15 4)"/></g>
+  <g transform="translate(132 184)"><use href="#room"/><use href="#bed" transform="translate(14 4)"/></g>
+  <g transform="translate(240 184)"><use href="#room"/><use href="#jewel-box" transform="translate(14 4)"/></g>
+  <!-- Door thresholds interrupt the room walls so the board reads as a floor plan. -->
+  <g stroke="#f7e9ef" stroke-width="5">
+    <path d="M120 48v14m12-14v14m96-14v14m12-14v14M120 131v14m12-14v14m96-14v14m12-14v14M120 214v14m12-14v14m96-14v14m12-14v14M65 92h14m-14 9h14m94-9h14m-14 9h14m94-9h14m-14 9h14M65 175h14m-14 9h14m94-9h14m-14 9h14m94-9h14m-14 9h14"/>
+  </g>
+  <g stroke="#b18b9c" stroke-width="1.2" stroke-linecap="round">
+    <path d="M122 49v12m8-12v12m100-12v12m8-12v12M122 132v12m8-12v12m100-12v12m8-12v12M122 215v12m8-12v12m100-12v12m8-12v12M66 95h12m96 0h12m96 0h12M66 178h12m96 0h12m96 0h12"/>
+  </g>
+</svg>

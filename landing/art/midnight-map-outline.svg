@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="282" viewBox="0 0 360 282" fill="none" stroke="#392d44" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <title>미드나잇 체이서 가구 지도 — 외곽선</title>
+  <desc>아홉 개의 방과 가구의 형태만 간결한 선으로 그린 지도.</desc>
+  <defs>
+    <g id="room" stroke-width="1.5" opacity=".32">
+      <path d="M40 0H8a8 8 0 0 0-8 8v21m0 16v21a8 8 0 0 0 8 8h32m16 0h32a8 8 0 0 0 8-8V45m0-16V8a8 8 0 0 0-8-8H56"/>
+    </g>
+    <g id="piano">
+      <path d="M12 34 47 7l8 7-3 15 9 10v12H9V39q0-5 3-5Zm0 0h36M9 44h43M14 51v9m41-9v9"/>
+      <path d="M18 39v5m8-5v5m8-5v5m8-5v5" stroke-width="1.8"/>
+    </g>
+    <g id="clock">
+      <path d="M18 59V24Q18 8 34 8t16 16v35ZM14 59h40"/>
+      <circle cx="34" cy="27" r="11"/>
+      <path d="M34 20v7l5 3m-5 11v11m-4 0h8"/>
+    </g>
+    <g id="wardrobe">
+      <path d="M14 59V23q-8-1-7-8 7 5 17-5 9-9 19 0 10 10 17 5 1 7-7 8v36ZM33 17v33M14 50h39m-34 9v4m29-4v4"/>
+      <path d="M28 31v8m10-8v8" stroke-width="1.8"/>
+    </g>
+    <g id="mirror">
+      <path d="M17 49V23Q17 7 33 7t16 16v26q0 10-16 10T17 49Zm4 8-6 7m30-7 6 7"/>
+      <path d="m25 22 15 15" stroke-width="1.8"/>
+    </g>
+    <g id="sofa">
+      <path d="M13 31v-7q0-10 12-10 9-7 18 0 12 0 12 10v7M19 45h30V35a7 7 0 0 1 14 0v19H5V35a7 7 0 0 1 14 0ZM12 54v7m44-7v7"/>
+    </g>
+    <g id="gramophone">
+      <path d="M24 40h33v20H24Zm17-16h6q6 0 6 6v10M40 24 23 9q-5-3-9 1l-5 7q-3 5 2 8l12 8ZM57 47h6v7M27 60v4m27-4v4"/>
+      <path d="m15 12 10 16M30 47h21" stroke-width="1.8"/>
+    </g>
+    <g id="statue">
+      <path d="m37 30 21-14-8 18-11 7 6 13H21l6-13-2-10-9-2V19l-10-4v18l10-4m11 1a8 8 0 1 1 11-1M17 54h33v8H17Z"/>
+      <path d="m27 12-1-6 7 4 6-6 2 9" stroke-width="1.8"/>
+    </g>
+    <g id="bed">
+      <path d="M8 15h52M12 9v53m44-53v53M12 53h44M12 20h14q0 16-14 24m44-24H42q0 16 14 24M24 53V41q0-6 7-6h17q8 0 8 6"/>
+      <path d="M30 41h10" stroke-width="1.8"/>
+    </g>
+    <g id="jewel-box">
+      <path d="M10 56V31q0-14 13-14h26q13 0 13 14v25ZM49 17q-9 0-9 14v25M10 33h30M7 60h58"/>
+      <path d="m26 35-5-4q-5 1-2 5l6 3-5 3q-2 5 3 4l4-5 4 5q5 1 3-4l-5-3 6-3q3-4-2-5Z" stroke-width="1.7"/>
+    </g>
+  </defs>
+  <rect x="14" y="8" width="332" height="259" rx="14" stroke-width="1.5" opacity=".5"/>
+  <g transform="translate(24 18)"><use href="#room"/><use href="#piano" transform="translate(14 4)"/></g>
+  <g transform="translate(132 18)"><use href="#room"/><use href="#clock" transform="translate(14 4)"/></g>
+  <g transform="translate(240 18)"><use href="#room"/><use href="#wardrobe" transform="translate(14 4)"/></g>
+  <g transform="translate(24 101)"><use href="#room"/><use href="#mirror" transform="translate(14 4)"/></g>
+  <g transform="translate(132 101)"><use href="#room"/><use href="#sofa" transform="translate(14 4)"/></g>
+  <g transform="translate(240 101)"><use href="#room"/><use href="#gramophone" transform="translate(14 4)"/></g>
+  <g transform="translate(24 184)"><use href="#room"/><use href="#statue" transform="translate(14 4)"/></g>
+  <g transform="translate(132 184)"><use href="#room"/><use href="#bed" transform="translate(14 4)"/></g>
+  <g transform="translate(240 184)"><use href="#room"/><use href="#jewel-box" transform="translate(14 4)"/></g>
+</svg>
