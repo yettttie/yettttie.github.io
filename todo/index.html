@@ -1426,6 +1426,23 @@ svg {
   cursor: pointer;
 }
 
+[data-group="monster-park"] .character-tasks {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.monster-park-count {
+  order: 1;
+  margin-left: auto;
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  font-size: 0.75rem;
+}
+
 .character-task:hover {
   border-color: var(--color-primary-strong);
   background: var(--color-surface-soft);
@@ -2246,7 +2263,8 @@ function normalizeCharacter(raw, index) {
     image: raw.character_image || '',
     level: Number(raw.character_level) || 0,
     job: raw.character_class || '직업 정보 없음',
-    world: raw.world_name || '',
+    world: raw.world_name?.trim() || '',
+    listWorld: raw.world_name?.trim() || '',
     basicAvailable: raw.basic_info_available !== false,
     basicStatus: raw.character_image ? 'ready' : 'idle',
     basicAttempts: 0,
@@ -2321,6 +2339,7 @@ function addContent(character, group, kind, item) {
     registered,
     complete,
     nowCount,
+    maxCount: Number(item.max_count) || 0,
     partial: itemPartial(item),
     detail: kind === 'boss' ? String(item.difficulty || '').trim() : '',
   };
@@ -2342,6 +2361,8 @@ function cycleKind(cycle) {
 
 function indexCharacterContent(character) {
   const scheduler = character.scheduler || {};
+  const schedulerWorld = scheduler.world_name?.trim();
+  character.world = character.listWorld || schedulerWorld || character.world;
   const dailyContents = Array.isArray(scheduler.daily_contents) ? scheduler.daily_contents : [];
   const weeklyContents = Array.isArray(scheduler.weekly_contents) ? scheduler.weekly_contents : [];
   const bossContents = Array.isArray(scheduler.boss_contents) ? scheduler.boss_contents : [];
@@ -2362,7 +2383,9 @@ function buildTaskRegistry() {
     character.content.forEach((record) => {
       const { task, available, complete } = record;
       if (available || complete) registry[task.group].set(task.id, task);
-      if (!character.world || !isMonsterParkTask(task)) return;
+      if (!available || !character.world || !isMonsterParkTask(task)) return;
+      const sourceWorld = character.scheduler.world_name?.trim();
+      if (sourceWorld && sourceWorld !== character.world) return;
 
       // 같은 월드의 누적 횟수는 더하지 않고 완료 기록, 횟수가 높은 기록 순으로 선택한다.
       const key = taskScope(character, task);
@@ -2405,6 +2428,7 @@ async function fetchNexonDirect(endpoint, searchParams = []) {
         accept: 'application/json',
         'x-nxopen-api-key': apiKey,
       },
+      cache: endpoint === '/scheduler/character-state' ? 'no-store' : 'default',
       signal: AbortSignal.timeout(12_000),
     });
   } catch {
@@ -2536,7 +2560,7 @@ function mergeCharacterBasic(character, basic) {
   character.image = basic.character_image || character.image;
   character.level = Number(basic.character_level) || character.level;
   character.job = basic.character_class || character.job;
-  character.world = basic.world_name || character.world;
+  character.world = character.listWorld || character.scheduler?.world_name?.trim() || basic.world_name?.trim() || character.world;
   character.basicAvailable = true;
   character.basicStatus = 'ready';
   return character;
@@ -2760,15 +2784,31 @@ function taskState(character, task) {
   const own = character.content.get(task.id);
   if (!own?.available) return { available: false, done: false, partial: '' };
   const scope = taskScope(character, task);
-  const record = state.monsterParkByWorld.get(scope) ?? own;
   const key = checkKey(scope, task.group);
+  const local = state.localChecks[key];
+  if (isMonsterParkTask(task)) {
+    const record = character.world ? state.monsterParkByWorld.get(scope) : own;
+    const max = record?.maxCount || own.maxCount;
+    const override = local === true ? max : local;
+    const manual = Number.isInteger(override) && override >= 0 && override <= max;
+    const count = manual ? override : record?.nowCount;
+    const done = manual ? count === max : Boolean(record?.complete);
+    return {
+      available: true,
+      done,
+      fromApi: !manual && Boolean(record?.complete),
+      partial: !done && count != null && max ? `${count}/${max}` : '',
+      detail: character.world,
+      park: { max, apiCount: record?.nowCount, manual: manual ? count : null },
+    };
+  }
   const hasLocal = Object.hasOwn(state.localChecks, key);
   return {
     available: true,
-    done: resolveTaskDone(record.complete, hasLocal, state.localChecks[key]),
-    partial: state.localChecks[key] ? '' : record.partial,
-    fromApi: Boolean(record.complete),
-    detail: record.detail,
+    done: resolveTaskDone(own.complete, hasLocal, local),
+    partial: local ? '' : own.partial,
+    fromApi: Boolean(own.complete),
+    detail: own.detail,
   };
 }
 
@@ -2950,7 +2990,7 @@ function characterProfile(character, showGuildScores = true) {
     </div>`;
 }
 
-function taskControl(character, task, compact = false) {
+function taskControl(character, task) {
   const current = taskState(character, task);
   if (!current.available) {
     const isUnavailable = character.schedulerStatus !== 'ready';
@@ -2968,13 +3008,22 @@ function taskControl(character, task, compact = false) {
     !current.done && current.partial ? 'is-partial' : '',
   ].filter(Boolean).join(' ');
   const contents = current.done ? CHECK_ICON : (current.partial || '<span aria-hidden="true"></span>');
+  let picker = '';
+  if (current.park?.max) {
+    const { max, apiCount, manual } = current.park;
+    const options = Array.from({ length: max + 1 }, (_, n) =>
+      `<option value="${n}"${manual === n ? ' selected' : ''}>직접 입력 ${n}/${max}</option>`).join('');
+    picker = `<select class="monster-park-count" aria-label="${escapeHtml(character.world || character.name)} 오늘 몬스터 파크 횟수">
+      <option value="">${apiCount == null ? 'API 기록 없음' : `API ${apiCount}/${max}`}</option>${options}
+    </select>`;
+  }
   return `<button class="${classes}" type="button"
     data-character-id="${escapeHtml(character.id)}"
     data-task-id="${escapeHtml(task.id)}"
     aria-pressed="${current.done}"
     aria-disabled="${current.fromApi}"
     aria-label="${escapeHtml(character.name)} ${escapeHtml(displayLabel)} ${nextLabel}"
-    title="${current.fromApi ? 'Nexon API 완료 상태 · ' : ''}${escapeHtml(displayLabel)}${escapeHtml(detail)} · ${escapeHtml(nextLabel)}">${contents}${compact ? '' : ''}</button>`;
+    title="${current.fromApi ? 'Nexon API 완료 상태 · ' : ''}${escapeHtml(displayLabel)}${escapeHtml(detail)} · ${escapeHtml(nextLabel)}">${contents}</button>${picker}`;
 }
 
 function emptyTaskMessage(character, hasAvailableTasks) {
@@ -3000,7 +3049,7 @@ function renderTaskBoard(tasks, characters) {
       const groupTasks = characterTasks.filter((task) => taskDisplayGroup(task) === group);
       const controls = groupTasks.map((task) => `
         <div class="character-task">
-          ${taskControl(character, task, true)}
+          ${taskControl(character, task)}
           <span class="character-task__label">${escapeHtml(taskDisplayLabel(task))}</span>
         </div>`).join('');
       const groupInfo = TASK_DISPLAY_GROUPS[group] || { label: group };
@@ -3289,7 +3338,13 @@ function toggleTask(characterId, taskId) {
   if (!character || !task) return;
   const current = taskState(character, task);
   if (!current.available || current.fromApi) return;
-  state.localChecks[checkKey(taskScope(character, task), task.group)] = !current.done;
+  const key = checkKey(taskScope(character, task), task.group);
+  if (current.park?.max) {
+    if (current.done) delete state.localChecks[key];
+    else state.localChecks[key] = current.park.max;
+  } else {
+    state.localChecks[key] = !current.done;
+  }
   saveChecks();
   render();
 }
@@ -3306,6 +3361,7 @@ function resetVisibleChecks() {
 }
 
 function handleTaskClick(event) {
+  if (event.target.closest('.monster-park-count')) return;
   const button = event.target.closest('.task-toggle')
     || event.target.closest('.character-task')?.querySelector('.task-toggle');
   if (!button) return;
@@ -3377,6 +3433,18 @@ dom.characterPickerDialog.addEventListener('close', () => {
 });
 
 dom.taskBoard.addEventListener('click', handleTaskClick);
+dom.taskBoard.addEventListener('change', (event) => {
+  const picker = event.target;
+  if (!picker.matches('.monster-park-count')) return;
+  const { characterId, taskId } = picker.closest('.character-task').querySelector('.task-toggle').dataset;
+  const character = state.characters.find(({ id }) => id === characterId);
+  const { task } = character.content.get(taskId);
+  const key = checkKey(taskScope(character, task), task.group);
+  if (picker.value === '') delete state.localChecks[key];
+  else state.localChecks[key] = Number(picker.value);
+  saveChecks();
+  render();
+});
 
 function saveBoardOrder() {
   // 검색이나 필터로 숨긴 캐릭터는 원래 자리에 둔다.
